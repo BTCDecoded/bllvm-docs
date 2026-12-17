@@ -134,6 +134,9 @@ jobs:
       - name: Inject Mermaid.js for diagram rendering
         run: python3 scripts/postprocess-mermaid.py book
 
+      - name: Repair sidebar markup and search startup
+        run: python3 scripts/fix-book-chrome.py book
+
       - name: Copy book llms.txt when the repo still ships one
         run: |
           if [ -f llms.txt ]; then

@@ -2,6 +2,7 @@
 .mermaid {
   margin: 1.25rem 0;
   text-align: center;
+  overflow-x: auto;
 }
 
 .mermaid svg {
@@ -10,7 +11,8 @@
   height: auto;
 }
 
-/* Mermaid puts HTML labels on a white chip. The theme text is light. */
+/* Page CSS gives every paragraph a margin. Inside a mermaid foreignObject that
+   margin is clipped, so multi-line labels disappear. The theme text is light. */
 .mermaid svg .nodeLabel,
 .mermaid svg .nodeLabel p,
 .mermaid svg .nodeLabel span,
@@ -18,9 +20,11 @@
 .mermaid svg .edgeLabel span,
 .mermaid svg .label,
 .mermaid svg foreignObject div,
+.mermaid svg foreignObject p,
 .mermaid svg foreignObject span {
   color: #bcbdd0 !important;
   background-color: transparent !important;
+  margin: 0;
 }
 
 .mermaid svg .edgeLabel rect,

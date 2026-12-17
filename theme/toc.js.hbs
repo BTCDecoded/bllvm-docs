@@ -29,9 +29,15 @@ class MDBookSidebarScrollbox extends HTMLElement {
                 && current_page.endsWith('/index.html')) {
                 link.classList.add('active');
                 let parent = link.parentElement;
+                if (parent && parent.classList.contains('chapter-item')) {
+                    parent.classList.add('expanded');
+                }
+                // Nested chapters sit in an <ol> inside the <li> that follows the parent
+                // item. The fold rule shows that list only when the previous item is expanded.
                 while (parent) {
-                    if (parent.tagName === 'LI' && parent.classList.contains('chapter-item')) {
-                        parent.classList.add('expanded');
+                    if (parent.tagName === 'LI' && parent.previousElementSibling
+                        && parent.previousElementSibling.classList.contains('chapter-item')) {
+                        parent.previousElementSibling.classList.add('expanded');
                     }
                     parent = parent.parentElement;
                 }
@@ -59,15 +65,16 @@ class MDBookSidebarScrollbox extends HTMLElement {
         } else {
             // scroll sidebar to current active section when navigating via
             // 'next/previous chapter' buttons
-            const activeSection = document.querySelector('#mdbook-sidebar .active');
+            const activeSection = document.querySelector('#sidebar .active');
             if (activeSection) {
                 activeSection.scrollIntoView({ block: 'center' });
             }
         }
         // Toggle buttons
-        const sidebarAnchorToggles = document.querySelectorAll('.chapter-fold-toggle');
+        const sidebarAnchorToggles = document.querySelectorAll('#sidebar a.toggle');
         function toggleSection(ev) {
-            ev.currentTarget.parentElement.parentElement.classList.toggle('expanded');
+            ev.preventDefault();
+            ev.currentTarget.parentElement.classList.toggle('expanded');
         }
         Array.from(sidebarAnchorToggles).forEach(el => {
             el.addEventListener('click', toggleSection);
@@ -365,7 +372,7 @@ window.customElements.define('mdbook-sidebar-scrollbox', MDBookSidebarScrollbox)
 
     // Scans page for headers and adds them to the sidebar.
     document.addEventListener('DOMContentLoaded', function() {
-        const activeSection = document.querySelector('#mdbook-sidebar .active');
+        const activeSection = document.querySelector('#sidebar .active');
         if (activeSection === null) {
             return;
         }
