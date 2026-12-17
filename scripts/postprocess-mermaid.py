@@ -10,7 +10,8 @@ from pathlib import Path
 
 # Match mdBook navy theme (book.toml default-theme / preferred-dark-theme).
 MERMAID_INIT = """mermaid.initialize({
-    startOnLoad: true,
+    startOnLoad: false,
+    securityLevel: 'loose',
     theme: 'base',
     themeVariables: {
       darkMode: true,
@@ -53,11 +54,12 @@ MERMAID_INIT = """mermaid.initialize({
 MERMAID_SCRIPT = f"""<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <script>
   {MERMAID_INIT}
+  mermaid.run();
 </script>"""
 
 MERMAID_SCRIPT_PATTERN = re.compile(
     r'<script src="https://cdn\.jsdelivr\.net/npm/mermaid@10/dist/mermaid\.min\.js"></script>\s*'
-    r"<script>\s*mermaid\.initialize\(\{.*?\}\);\s*</script>",
+    r"<script>\s*mermaid\.initialize\(\{.*?\}\);\s*(?:mermaid\.run\(\);\s*)?</script>",
     re.DOTALL,
 )
 

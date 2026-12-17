@@ -9,6 +9,7 @@ on:
       - 'custom.css'
       - 'mdbook-governance-vars/**'
       - 'scripts/**'
+      - 'theme/**'
       - 'hub/**'
       - 'docs/**'
       - '.github/workflows/deploy.yml'
@@ -87,3 +88,9 @@ jobs:
             echo "::error::mdBook reported configuration or include errors (see log above)"
             exit 1
           fi
+
+      - name: Post-process diagrams, sidebar, and search
+        run: |
+          python3 scripts/test_fix_book_chrome.py
+          python3 scripts/postprocess-mermaid.py book
+          python3 scripts/fix-book-chrome.py book

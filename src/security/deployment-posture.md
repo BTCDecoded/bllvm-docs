@@ -16,7 +16,7 @@ Published copy: [Deployment posture (BLVM docs)](https://docs.btcdecoded.org/blv
 
 ```mermaid
 flowchart TD
- B[Where is RPC bound?] --> LOOP{127.0.0.1 or ::1 only?}
+ B[Where is RPC bound?] --> LOOP{"127.0.0.1 or ::1 only?"}
  LOOP -->|Yes| NET{Network}
  LOOP -->|LAN / WAN / 0.0.0.0| AUTH["rpc_auth.required = true"]
  NET -->|Regtest dev| OK[Loopback + optional auth OK]

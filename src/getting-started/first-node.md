@@ -27,7 +27,7 @@ Use a **separate `[storage].data_dir` per network** so chain state never mixes.
 ```mermaid
 flowchart TD
  N[Choose network] --> M{Which network?}
- M -->|Mainnet: first sync| IBD[Use IBD example config<br/>not bare --network mainnet]
+ M -->|Mainnet: first sync| IBD["Use IBD example config<br/>not bare --network mainnet"]
  M -->|Testnet| STEPS[Steps 1-4 below]
  M -->|Regtest: quick try| QS[Quick Start]
  IBD --> SYNC[Mainnet initial sync section]
