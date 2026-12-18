@@ -222,3 +222,120 @@
     max-width: 100%;
     height: auto;
 }
+
+/* Navy book chrome. Submenu headings are draft rows, so mdBook paints them
+   with --sidebar-non-existant (#505274 on #282d3f, about 1.8:1). */
+.navy {
+    --sidebar-non-existant: #f2f4ff;
+    --sidebar-active: #9ed4f5;
+    --links: #8ec8ef;
+    --icons: #b4b8ce;
+    --icons-hover: #f2f4ff;
+    --searchbar-bg: #12151f;
+    --searchbar-fg: #e7e9f6;
+    --searchbar-border-color: #3c4460;
+    --searchbar-shadow-color: #3d6f90;
+    --searchresults-header-fg: #c8c9db;
+    --searchresults-border-color: #3c4460;
+    --searchresults-li-bg: #1c2030;
+}
+
+.navy #menu-bar {
+    align-items: center;
+    border-block-end-color: #2a3148;
+}
+
+.navy .menu-title {
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.navy #searchbar {
+    border-radius: 8px;
+    padding: 11px 16px;
+}
+
+.navy #searchbar::placeholder {
+    color: #9aa3c2;
+}
+
+.navy .sidebar .sidebar-scrollbox {
+    padding: 18px 12px 32px;
+}
+
+.navy .chapter {
+    line-height: 1.4;
+}
+
+.navy .chapter li.part-title {
+    margin: 1.4em 0 0.3em;
+    padding-inline-start: 0.55em;
+    font-size: 0.78em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.navy .chapter li.chapter-item {
+    margin-block-start: 0.08em;
+}
+
+.navy .chapter li.chapter-item > div {
+    flex: 1;
+    padding: 0.28em 0.2em 0.28em 0.55em;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+}
+
+.navy .chapter li a {
+    border-radius: 5px;
+    padding: 0.22em 0.55em;
+}
+
+.navy .chapter li a:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.navy .chapter li a.active {
+    background: rgba(158, 212, 245, 0.14);
+    font-weight: 650;
+}
+
+.navy .chapter li > a.toggle {
+    opacity: 1;
+    padding-inline: 0.7em;
+}
+
+.navy .section {
+    padding-inline-start: 14px;
+}
+
+.navy .content p,
+.navy .content li {
+    line-height: 1.65;
+}
+
+.navy .content h1 {
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.navy .content h2,
+.navy .content h3 {
+    margin-block-start: 1.6em;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+
+.navy .content h2 {
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid #2a3148;
+}
+
+.navy .content :not(pre) > code {
+    background: #222636;
+    border-radius: 4px;
+    padding: 0.12em 0.4em;
+}
