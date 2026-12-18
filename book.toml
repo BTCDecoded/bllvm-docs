@@ -14,7 +14,7 @@ site-url = "/blvm/"
 default-theme = "navy"
 preferred-dark-theme = "navy"
 git-repository-url = "https://github.com/BTCDecoded/blvm-docs"
-git-repository-icon = "fab-github"
+git-repository-icon = "fa-github"
 edit-url-template = "https://github.com/BTCDecoded/blvm-docs/edit/main/{path}"
 additional-css = ["custom.css"]
 
