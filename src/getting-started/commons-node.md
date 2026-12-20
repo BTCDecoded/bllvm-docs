@@ -23,7 +23,7 @@ Nothing is downloaded or started until you finish the setup steps:
 4. **Blocks to keep:** Full archive or pruned (newest `N` blocks, `N >= 288`), with live disk-space estimates.
 5. **Get the node:** Downloads the latest official release (**Standard** or **Minimal**), verifies its checksum, smoke-tests the binary, and installs it.
 6. **Storage & options (desktop):** Data folder, auto-start, and stop-on-quit behaviour.
-7. **Modules:** Install and toggle verified modules (Stratum V2, Commons Pool, DATUM, Miniscript, ZeroMQ, Script History / `blvm-index`, Selective Sync, Governance) from **Settings → Modules**.
+7. **Modules:** Install and toggle verified modules (Stratum V2, DATUM, Miniscript, ZeroMQ, Script History / `blvm-index`, Selective Sync, Governance) from **Settings → Modules**.
 8. **Summary:** Writes choices to `console.json` and starts the node.
 
 ## What the console shows
