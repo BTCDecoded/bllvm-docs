@@ -125,7 +125,7 @@ graph TB
 - [Parallel IBD](performance.md#parallel-initial-block-download-ibd) with the [IBD UTXO engine](ibd-engine.md)
 
 ### Storage Features
-- [Multiple database backends](storage-backends.md) with abstraction layer (**`auto` → heed3 (LMDB)** in typical release builds; optional RocksDB, redb, sled behind opt-in features)
+- [Multiple database backends](storage-backends.md) with abstraction layer (**`auto` → heed3 (LMDB)** in release builds + flat `blk`/`rev` files; optional `rocksdb` and `redb` behind opt-in features)
 - [Common on-disk chain layouts](storage-backends.md#bitcoin-core-drop-in-migrate-on-start) via RocksDB backend
 - Automatic backend fallback on failure
 - Pruning support

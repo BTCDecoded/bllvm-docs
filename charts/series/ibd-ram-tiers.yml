@@ -1,0 +1,15 @@
+status: measured
+measured_at: "2026-12-19"
+dated: false
+source: "Deterministic tier policy in blvm-node (IBD_ARCHITECTURE.md). P9 RAM index is off below 16 GiB."
+unit: "GiB / workers"
+categories:
+  - "< 16 GiB"
+  - "16-32 GiB"
+  - "32-64 GiB"
+  - ">= 64 GiB"
+series:
+  - name: "P9 RAM index cap (GiB)"
+    values: [0, 4, 8, 16]
+  - name: "Default workers (P10)"
+    values: [4, 8, 12, 16]

@@ -100,7 +100,21 @@ Consensus integrates consensus-critical BIPs in validation paths, for example BI
 
 Consensus hot paths support PGO builds (`./scripts/pgo-build.sh` in **blvm-consensus**), batch script verification, and [optimization passes](#optimization-passes). Optimize after correctness gates; measure on your workload.
 
-Mathematical protection mechanisms and formal properties are documented in [Mathematical Specifications](mathematical-specifications.md).
+## Orange Paper function map {#mathematical-specifications}
+
+The normative formulas live in the [Orange Paper](../reference/orange-paper.md) on [thebitcoincommons.org](https://thebitcoincommons.org/orange-paper.html) ([Consensus Spec](https://thebitcoincommons.org/spec.html)). These are the `blvm-consensus` Rust entry points that implement them (proof bounds and scope: [VERIFICATION.md](https://github.com/BTCDecoded/blvm-consensus/blob/main/docs/VERIFICATION.md), [PROOF_LIMITATIONS.md](https://github.com/BTCDecoded/blvm-consensus/blob/main/docs/PROOF_LIMITATIONS.md)):
+
+| Area | Functions |
+|------|-----------|
+| Chain selection | `should_reorganize`, `calculate_chain_work` |
+| Subsidy and supply | `get_block_subsidy`, `total_supply` |
+| Proof of work | `check_proof_of_work`, `expand_target`, `compress_target`, `get_next_work_required` |
+| Transactions | `check_transaction`, `check_tx_inputs`, `is_coinbase`, `calculate_tx_id` |
+| Block connection | `connect_block`, `apply_transaction` |
+| Script | `eval_script`, `verify_script` |
+| Peer commitment | `find_consensus`, `determine_checkpoint_height` |
+
+See also [Formal Verification](formal-verification.md), [Assurance](assurance.md), [Experimental post-quantum](post-quantum.md), and [Property-Based Testing](../development/property-based-testing.md).
 
 ## Dependencies
 

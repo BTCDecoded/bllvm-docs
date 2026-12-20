@@ -96,7 +96,12 @@ Stable **GitHub Releases** ship one **base** binary set per tag (see [Release ar
 | **Linux aarch64** | Cross-build via `scripts/ci-build-aarch64.sh` | Same as Linux x86_64 (`BLVM_LINUX_RELEASE_FEATURES` in `scripts/ci-portable-cross-features.sh`) |
 | **Windows x86_64** | Cross-build, `--no-default-features` | Linux defaults minus Unix-only `libc` (`BLVM_PORTABLE_CROSS_FEATURES`) |
 
-Core P2P, RPC, storage, modules, **iroh**, **dandelion**, **sigop**, **governance**, **REST `/api/v1/*`**, and **storage/index zstd compression** are in the shared release feature set on all platforms. **`bip70-http` is not.** Payment RPC lives in the `blvm-payment` module. Runtime compression stays **off** until configured (`[storage.compression]` or `storage.indexing.enable_compression`). **heed3** is the only storage engine in the release feature set; **RocksDB**, **redb**, and **sled** are opt-in (`--features rocksdb`, …). Other extras (CTV, Stratum V2, …) still require explicit `--features` or the [experimental CI bundle](#experimental-variant-source-build) when not in your binary.
+Core P2P, RPC, storage, modules, **iroh**, **dandelion**, **sigop**, **governance**, **REST `/api/v1/*`**, and **storage/index zstd compression** are in the shared release feature set on all platforms. **`bip70-http` is not.** Payment RPC lives in the `blvm-payment` module. Runtime compression stays **off** until configured (`[storage.compression]` or `storage.indexing.enable_compression`). **heed3** is the only storage engine in the release feature set; **RocksDB** and **redb** are opt-in (`--features rocksdb`, `--features redb`). Other extras (`ctv`, `p2mr-delving`, Stratum V2, …) require explicit `--features` or a source build.
+
+#### Static `musl` and Nix flake builds
+
+- **Static `musl` (`scripts/ci-build-musl.sh`):** Builds `x86_64` and `aarch64` statically linked binaries using pinned `zig` / `cargo-zigbuild` with no CUDA kernels and remapped source/sysroot paths. These are the maintainer rebuild targets for release attestation.
+- **Nix flake (`blvm/flake.nix`):** Exposes `packages.<system>.default` (`heed3`, `x86_64-linux` / `aarch64-linux`) and `nixosModules.default` (`services.blvm`).
 
 #### Experimental variant (source build)
 
@@ -121,11 +126,11 @@ See [Installation: Experimental build variant](../getting-started/installation.m
 
 Stable release artifacts include:
 
-- **Linux x86_64**: `.deb`, `.rpm`, and Arch `.pkg.tar.gz` (each installs `blvm.service` and does not enable it), standalone binary, `.tar.gz`
-- **Linux aarch64**: arm64 `.deb` and Arch `.pkg.tar.gz` (each installs `blvm.service` and does not enable it), standalone binary, `.tar.gz`
+- **Linux x86_64**: `.deb`, `.rpm`, and Arch `.pkg.tar.gz` (each installs `blvm.service` and the mainnet IBD config, and does not enable the unit), standalone binary, `.tar.gz`
+- **Linux aarch64**: arm64 `.deb`, aarch64 `.rpm`, and Arch `.pkg.tar.gz` (each installs `blvm.service` and the mainnet IBD config, and does not enable the unit), standalone binary, `.tar.gz`
 - **Windows x86_64**: portable `.exe`, `.zip` (MinGW `gnu` target)
 
-The Linux `.deb`, `.rpm`, and Arch packages from this tree install `blvm.service` and do not enable it. The tarballs, the standalone binaries, and the Windows zip do not include a unit. The image runs as uid 61100 and keeps its data in `/var/lib/blvm`. The install page uses that command. A tag built from the older Dockerfile still runs as user `blvm` with its data in `/app/data`.
+The Linux `.deb`, `.rpm`, and Arch packages from this tree install `blvm.service` and do not enable it. On first install they create the `blvm` account, reload systemd, and copy the mainnet IBD config to `/etc/blvm/blvm.toml` when that file is missing. The tarballs, the standalone binaries, and the Windows zip do not include a unit. The image runs as uid 61100, keeps its data in `/var/lib/blvm`, and starts with the mainnet IBD config. The install page uses that command. A tag built from the older Dockerfile still runs as user `blvm` with its data in `/app/data`.
 
 Rolling **nightly** binaries and `ghcr.io/btcdecoded/blvm:nightly` are published from the `develop` branch (see [Release channels](#release-channels)).
 
@@ -157,6 +162,45 @@ Automatically generated release notes includes:
 - Build variant descriptions
 - Installation instructions
 - Verification instructions
+
+## Release attestation and verification {#release-attestation-and-verification}
+
+Official releases publish a machine-verifiable attestation bundle tying the tagged source tree, build configuration, linked `blvm-consensus` spec-lock evidence, and uploaded binary checksums together (`blvm/docs/RELEASE_ATTESTATION.md`).
+
+```mermaid
+flowchart LR
+    SRC["Tagged tree<br/>source_hash"] --> BUNDLE
+    CFG["build-config.json<br/>build_config_hash"] --> BUNDLE
+    SPEC["spec_evidence job<br/>spec_hash + spec_lock_verify.json"] --> BUNDLE
+    SHA["checksums.sha256<br/>all binaries &amp; packages"] --> BUNDLE
+    BUNDLE["verification-bundle.tar.gz<br/>(deterministic tar + gzip -n)<br/>+ attestation.json"] --> SIG["Sigstore provenance<br/>(Built)"]
+    BUNDLE --> MAINT["Maintainer musl rebuild<br/>&amp; bundle sig (Designed: threshold 0)"]
+    SIG --> VERIFY["Operator: scripts/verify-release.sh"]
+    MAINT --> VERIFY
+```
+
+| Piece | Status | Notes |
+|---|---|---|
+| Sigstore build provenance on every uploaded artifact | **Built** | Covers binaries, packages, checksums, attestation, and bundle |
+| `spec-evidence` job for linked `blvm-consensus` | **Built** | Verifies `.crate` checksum from `Cargo.lock`; runs strict Z3 `cargo spec-lock verify` (release gate) + `check-drift` |
+| `attestation.json`, `build-config.json`, `verification-bundle.tar.gz` | **Built** | Deterministic archive (`scripts/release-attestation.sh`); pins `source_hash`, `build_config_hash`, `spec_hash` |
+| Static `musl` rebuild targets (`x86_64` / `aarch64`) | **Built** | Cross-machine byte-for-byte reproducibility is not yet confirmed |
+| Operator verification (`scripts/verify-release.sh`) | **Built** | Checks checksums, provenance, bundle consistency, spec-lock summary, and policy signatures |
+| Maintainer signature threshold (`release-keys/policy.json`) | **Designed** | No keys enrolled yet (`threshold = 0`); maintainer signatures are not enforced |
+
+A passing `spec_lock_verify.json` means Z3 discharged the annotated contracts for that crate version; it is not a blanket proof that every function matches the Orange Paper. Read `summary` and `summary.evidence` inside the attestation file.
+
+### Operator check
+
+```bash
+scripts/verify-release.sh --tag <tag> --file blvm-<tag>-linux-x86_64-musl
+```
+
+### Maintainer rebuild and sign
+
+```bash
+scripts/sign-release.sh --tag <tag> --key ~/keys/me.json --name <name> --upload
+```
 
 ## Quality Assurance
 

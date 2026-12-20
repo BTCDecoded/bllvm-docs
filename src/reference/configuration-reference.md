@@ -2,7 +2,7 @@
 
 `NodeConfig` is the node file. The `blvm` binary merges CLI, then the environment variables it reads, then this file, then the built-in default. An omitted table stays at that default. A file with no `profile` ignores an unknown key. `profile = "local"` and `profile = "minimal-hardened"` reject an unknown top-level key. Any other known profile name is stored and does not change settings.
 
-`protocol_version` accepts `mainnet`, `testnet`, `testnet4`, `signet`, and `regtest`. `BitcoinV1` and `Testnet3` are aliases. The binary writes the five names above.
+`protocol_version` accepts `mainnet`, `testnet`, `testnet4`, `signet`, and `regtest`. `BitcoinV1` and `Testnet3` are aliases. The binary writes the five names above. `--network shrincsnet` selects the experimental post-quantum custom signet preset (see [Experimental post-quantum proposals](../consensus/post-quantum.md)).
 
 There is no `[payment]` table on `NodeConfig`. `blvm-payment` reads its own module file. `[stratum_v2]` has one field, `p2p_stratum_demux` (default true). Miner TCP is the `blvm-stratum-v2` module. Operator exposure and `[rpc_auth]` are on [Deployment posture](../security/deployment-posture.md) and the [RPC transport matrix](../security/rpc-transport-auth-matrix.md). Examples of a running node are on [Node configuration](../node/configuration.md).
 
@@ -39,13 +39,15 @@ There is no `[payment]` table on `NodeConfig`. `blvm-payment` reads its own modu
 
 `[block_validation]` holds `assume_valid_height` and `assume_valid_hash`. A 64-character block id is stored in internal byte order. Script checks skip below that height only when the hash is set, the block is on that pin's chain, chainwork meets the minimum, and the pin is more than two weeks of proof-equivalent time behind the best header. A build without the `production` feature does not skip. A file that omits `profile` seeds mainnet height `912683` and the checked hash when this table is absent. `local` and `minimal-hardened` do not receive that seed. A seeded height with no hash, which is still the case for testnet and signet, does not skip. `BLVM_ASSUME_VALID_HEIGHT` overrides the height only.
 
+`[consensus_activations]` controls opt-in experimental consensus activation heights (`hashcover`, `allow_mainnet_experimental`; CLI flags also exist for `--hashcover-activation-height`, and on PQ branches `--hashstone-activation-height` / `--panic-activation-height`). Every experimental activation stays **off** by default on all networks; mainnet requires `allow_mainnet_experimental = true`; `profile = "minimal-hardened"` rejects experimental activations. See [Experimental post-quantum proposals](../consensus/post-quantum.md).
+
 ## `[logging]`
 
 `filter` (alias `level`) and `json_format`. The subscriber uses `RUST_LOG`, then `BLVM_LOG_LEVEL`, then `filter`, then `--verbose` (`blvm=debug,blvm_node=debug`), then `blvm=info,blvm_node=info`. `json_format` emits JSON only when the `json-logging` feature is compiled in. That feature is off the default build. Without it, the process keeps the text subscriber and warns once.
 
 ## `[mempool]` and `[rbf]`
 
-`[mempool]` is the node pool: `max_mempool_mb`, `max_mempool_txs`, `min_relay_fee_rate`, `bytes_per_sigop`, `count_sigops`, `min_tx_fee`, `incremental_relay_fee`, `max_ancestor_count`, `max_ancestor_size`, `max_descendant_count`, `max_descendant_size`, `eviction_strategy`, `mempool_expiry_hours`, `persist_mempool`, `mempool_persistence_path`, `tx_rate_limit_burst`, `tx_rate_limit_per_sec`, `tx_byte_rate_limit`, `tx_byte_rate_burst`, `require_standard`, `max_op_return_script_bytes`, `reject_spam_in_mempool`, `spam_filter`. An omitted `max_op_return_script_bytes` is 100,000. That limit is the whole `OP_RETURN` script, opcode included. A loaded mempool reports it from `getmempoolinfo` at `policy.max_op_return_script_bytes`.
+`[mempool]` is the node pool: `max_mempool_mb`, `max_mempool_txs`, `min_relay_fee_rate`, `bytes_per_sigop`, `count_sigops`, `min_tx_fee`, `incremental_relay_fee`, `max_ancestor_count`, `max_ancestor_size`, `max_descendant_count`, `max_descendant_size`, `eviction_strategy`, `mempool_expiry_hours`, `persist_mempool`, `mempool_persistence_path`, `tx_rate_limit_burst`, `tx_rate_limit_per_sec`, `tx_byte_rate_limit`, `tx_byte_rate_burst`, `require_standard`, `max_op_return_script_bytes`, `max_standard_tapscript_stack_item_size` (default `80`, allowed `80..=6000` for post-quantum tapscript relay), `reject_spam_in_mempool`, `spam_filter`. An omitted `max_op_return_script_bytes` is 100,000. That limit is the whole `OP_RETURN` script, opcode included. A loaded mempool reports it from `getmempoolinfo` at `policy.max_op_return_script_bytes`.
 
 When `[mempool]` or `[rbf]` is present, those sizes are copied onto the consensus mempool global. Admission does not call the consensus mempool checker.
 
@@ -73,9 +75,9 @@ The node selects the estimator with `estimator` and `fallback`. The example is o
 
 ## `[ibd]`
 
-Operator surface, including `dump_dir`. Fields: `chunk_size`, `download_timeout_secs`, `mode`, `preferred_peers`, `max_ahead_blocks`, `memory_only`, `dump_dir`, `snapshot_dir`, `yield_interval`, `eviction`, `earliest_first`, `prefetch_workers`, `prefetch_queue_size`, `utxo_prefetch_lookahead`, `max_blocks_in_transit_per_peer`, `headers_timeout_secs`, `headers_max_failures`, `dedicated`, `checkpoint_interval`, `checkpoint_min_interval`, `checkpoint_max_interval`, `checkpoint_target_secs`, `muhash_persist_interval`.
+Operator surface, including `dump_dir`. Fields: `chunk_size` (default `16`), `download_timeout_secs`, `mode`, `preferred_peers`, `max_ahead_blocks`, `memory_only`, `dump_dir`, `snapshot_dir`, `yield_interval`, `eviction`, `earliest_first`, `prefetch_workers`, `prefetch_queue_size`, `utxo_prefetch_lookahead`, `max_blocks_in_transit_per_peer`, `headers_timeout_secs`, `headers_max_failures`, `dedicated`, `muhash_persist_interval`.
 
-The parallel IBD assignment checkpoint stays a code constant. Bench and dest latches stay environment variables. They are not keys in this table.
+Runtime rollout switches (`BLVM_IBD_RAM_INDEX`, `BLVM_IBD_SCHEDULER`, `BLVM_IBD_RSS_BUDGET_MB`, `BLVM_IBD_COMMIT_INTERVAL_BLOCKS`, `BLVM_IBD_UNDO_HORIZON`) remain environment variables. Legacy checkpoint-export paths and 202 experiment toggles were retired; see [IBD UTXO engine: Operator environment variables](../node/ibd-engine.md#operator-environment-variables) and `blvm-node/docs/IBD_ENV_VARS.md`.
 
 ## Network, RPC, and limits
 

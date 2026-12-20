@@ -590,9 +590,10 @@ def matrix_chart(chart: dict) -> str:
     categories = [str(c) for c in data["categories"]]
     rows = data["rows"]
     label_w, cell, gap = 210, 108, 8
-    width = 32 + label_w + len(categories) * (cell + gap)
-    height = 96 + len(rows) * 36 + 56
     label = "Measured" if data.get("status") == "measured" else "Carried"
+    footnote = f"{label} {data['measured_at']}. {data['source']}"
+    width = max(32 + label_w + len(categories) * (cell + gap), 48 + int(len(footnote) * 6.8))
+    height = 96 + len(rows) * 36 + 56
     desc = f"{chart['measure']} {label} {data['measured_at']}. Source: {data['source']}."
     parts = svg_open(width, height, chart["title"], desc)
     parts.append(
@@ -832,6 +833,104 @@ def bars_line_chart(chart: dict) -> str:
     return svg.replace("</svg>\n", overlay + "</svg>\n")
 
 
+def timeline_chart(chart: dict) -> str:
+    """Horizontal block-height span chart with milestone markers and unrun tail."""
+    path = series_path(chart["id"])
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if data.get("status") not in ("measured", "carried"):
+        raise SystemExit(f"{path} timeline must be measured or carried")
+    lanes = data.get("lanes") or []
+    if not lanes:
+        raise SystemExit(f"{path} timeline has no lanes")
+    domain_max = float(data["domain_max"])
+    milestones = data.get("milestones") or []
+    width = 760
+    left, right = 196, 28
+    plot_w = width - left - right
+    top = 86
+    row_h = 46
+    height = top + len(lanes) * row_h + 62
+    footnote = figure_footnote(data)
+    parts = svg_open(
+        width,
+        height,
+        chart["title"],
+        f"{chart['measure']} {footnote}",
+    )
+    parts.append(
+        f'<text x="24" y="32" fill="{INK}" font-family="system-ui,sans-serif" '
+        f'font-size="18" font-weight="650">{esc(chart["title"])}</text>'
+    )
+
+    def x_at(height_val: float) -> float:
+        return left + plot_w * max(0.0, min(height_val / domain_max, 1.0))
+
+    bottom_plot = top + len(lanes) * row_h - 8
+    for i, lane in enumerate(lanes):
+        y = top + i * row_h
+        parts.append(
+            f'<text x="24" y="{y + 14}" fill="{INK}" font-family="system-ui,sans-serif" '
+            f'font-size="13" font-weight="600">{esc(lane["name"])}</text>'
+        )
+        if lane.get("detail"):
+            parts.append(
+                f'<text x="24" y="{y + 29}" fill="{MUTED}" font-family="system-ui,sans-serif" '
+                f'font-size="11">{esc(lane["detail"])}</text>'
+            )
+        # Unrun background track across full domain
+        parts.append(
+            f'<rect x="{left}" y="{y + 4}" width="{plot_w}" height="24" rx="4" '
+            f'fill="#23273a" stroke="{GRID}" stroke-width="1"/>'
+        )
+        x0 = x_at(float(lane["start"]))
+        x1 = x_at(float(lane["end"]))
+        color = lane.get("color") or TOTAL
+        parts.append(
+            f'<rect x="{x0:.1f}" y="{y + 4}" width="{max(x1 - x0, 2):.1f}" height="24" '
+            f'rx="4" fill="{color}" fill-opacity="0.85"/>'
+        )
+        span_label = f"{int(lane['start']):,} – {int(lane['end']):,}"
+        parts.append(
+            f'<text x="{x0 + 10:.1f}" y="{y + 20}" fill="#0f1320" '
+            f'font-family="system-ui,sans-serif" font-size="12" font-weight="650">'
+            f"{esc(span_label)}</text>"
+        )
+
+    for m in milestones:
+        mx = x_at(float(m["height"]))
+        parts.append(
+            f'<line x1="{mx:.1f}" y1="{top - 10}" x2="{mx:.1f}" y2="{bottom_plot + 8}" '
+            f'stroke="{INK}" stroke-opacity="0.55" stroke-dasharray="3 3"/>'
+        )
+        anchor = "end" if mx > width - 80 else "middle"
+        lx = mx - 4 if anchor == "end" else mx
+        parts.append(
+            f'<text x="{lx:.1f}" y="{top - 26}" fill="{INK}" text-anchor="{anchor}" '
+            f'font-family="system-ui,sans-serif" font-size="11">{esc(m["label"])}</text>'
+        )
+        parts.append(
+            f'<text x="{lx:.1f}" y="{top - 14}" fill="{MUTED}" text-anchor="{anchor}" '
+            f'font-family="system-ui,sans-serif" font-size="10">{int(m["height"]):,}</text>'
+        )
+
+    # Legend for unrun tail
+    ly = bottom_plot + 24
+    parts.append(
+        f'<rect x="{left}" y="{ly - 10}" width="12" height="12" rx="2" '
+        f'fill="#23273a" stroke="{GRID}" stroke-width="1"/>'
+    )
+    parts.append(
+        f'<text x="{left + 18}" y="{ly}" fill="{MUTED}" font-family="system-ui,sans-serif" '
+        f'font-size="11">Shaded tail (&gt;912,723): unrun on operator full-chain differential</text>'
+    )
+    parts.append(
+        f'<text x="24" y="{height - 14}" fill="{MUTED}" font-family="system-ui,sans-serif" '
+        f'font-size="12">{esc(footnote)}</text>'
+    )
+    parts.append("</svg>\n")
+    return "\n".join(parts)
+
+
 def render_chart(chart: dict, layers: list[dict], tiers: list[dict]) -> str | None:
     kind = chart["kind"]
     if kind == "carried":
@@ -855,6 +954,8 @@ def render_chart(chart: dict, layers: list[dict], tiers: list[dict]) -> str | No
         return scoreboard_chart(chart)
     if kind == "matrix":
         return matrix_chart(chart)
+    if kind == "timeline":
+        return timeline_chart(chart)
     if kind == "radar":
         return radar_chart(chart)
     if kind == "lines":

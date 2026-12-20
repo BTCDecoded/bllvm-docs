@@ -63,7 +63,7 @@ flowchart TB
 
 ### Layer 2: Symbolic Verification
 - **BLVM Specification Lock**: Z3 checks spec-locked Rust. Lean checks the spec model and does not check the Rust.
-- **Mathematical specifications**: [in-book digest](mathematical-specifications.md) and Orange Paper contracts
+- **Mathematical specifications**: [Orange Paper function map](overview.md#mathematical-specifications) and Orange Paper contracts
 - **State space exploration**: Paths relevant to spec-lock contracts
 
 ### Layer 3: CI Enforcement
@@ -159,7 +159,7 @@ Each bar is the production attribute count for that area. The figure is on [Assu
 
 See also [Network Protocol](../protocol/network-protocol.md) for transport and wire-format documentation.
 
-Policy and inventory: [verification policy](https://github.com/BTCDecoded/blvm-consensus/blob/main/docs/VERIFICATION.md) and [proof limitations](https://github.com/BTCDecoded/blvm-consensus/blob/main/docs/PROOF_LIMITATIONS.md). Formal properties per rule: [Mathematical Specifications](mathematical-specifications.md).
+Policy and inventory: [verification policy](https://github.com/BTCDecoded/blvm-consensus/blob/main/docs/VERIFICATION.md) and [proof limitations](https://github.com/BTCDecoded/blvm-consensus/blob/main/docs/PROOF_LIMITATIONS.md). Function map by rule area: [Consensus Overview: Orange Paper function map](overview.md#mathematical-specifications).
 
 ## Source
 
@@ -167,8 +167,8 @@ Policy and inventory: [verification policy](https://github.com/BTCDecoded/blvm-c
 
 ## See Also
 
-- [Consensus Overview](overview.md): What the consensus layer implements
-- [Mathematical Specifications](mathematical-specifications.md): Mathematical spec details
+- [Consensus Overview](overview.md): What the consensus layer implements (includes the Orange Paper function map)
+- [Experimental Post-Quantum](post-quantum.md): Opt-in BIP 360 P2MR, Hashcover, Hashstone, and PANIC proposals
 - [Property-Based Testing](../development/property-based-testing.md): Property-based testing
 - [Differential Testing](../development/differential-testing.md): BLVM vs Bitcoin Core
 - [Fuzzing](../development/testing.md#fuzzing): Fuzzing infrastructure

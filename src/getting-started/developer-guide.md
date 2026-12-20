@@ -42,9 +42,9 @@ How-to hub for building modules and integrating with the SDK. Consensus and gove
 | Task | Guide |
 |------|--------|
 | Orange Paper | [Orange Paper](../reference/orange-paper.md) |
-| Consensus overview | [Consensus overview](../consensus/overview.md) |
+| Consensus overview & math map | [Consensus overview](../consensus/overview.md) ([function map](../consensus/overview.md#mathematical-specifications)) |
 | Formal verification | [Formal Verification](../consensus/formal-verification.md) |
-| In-book math digest | [Mathematical Specifications](../consensus/mathematical-specifications.md) |
+| Experimental post-quantum | [Experimental post-quantum](../consensus/post-quantum.md) |
 | Repository layout | [Repository layout](../development/repository-architecture.md) |
 
 ## Architecture context

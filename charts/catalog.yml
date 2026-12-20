@@ -2,7 +2,7 @@
 # `scripts/render-charts.py` reads this file plus governance YAML and writes
 # the SVG and Mermaid fragments the book includes. Do not edit those outputs.
 #
-# kind: layer-thresholds | tier-review | quorum-curves | mermaid | series | hbar | scoreboard | radar | lines | bars-line
+# kind: layer-thresholds | tier-review | quorum-curves | mermaid | series | hbar | scoreboard | matrix | timeline | radar | lines | bars-line
 # A `series` chart draws bars only from charts/series/<id>.yml when that file
 # has status: measured, a measured_at date, and a source. Otherwise it draws
 # an empty panel that names the measure.
@@ -113,3 +113,23 @@ charts:
     output: src/images/charts/consensus-coverage.svg
     sha256: f5b63683f72186308ac0e5d79bf89b9dac82bf45374552c792d35277d8cca777
     source: charts/carried/consensus-coverage.png
+
+  - id: ibd-ram-tiers
+    kind: series
+    title: IBD host RAM tier defaults
+    measure: Default P9 RAM index cap (GiB) and P10 validation workers by host RAM tier
+    unit: "GiB / workers"
+    output: src/images/charts/ibd-ram-tiers.svg
+
+  - id: ibd-hotpath-300k
+    kind: hbar
+    title: IBD hot-path throughput at 300k mainnet snapshot (blocks/sec)
+    measure: Measured mean blocks per second on 300k mainnet snapshot (32-core, 91 GiB, --noassumevalid)
+    unit: "blocks/sec"
+    output: src/images/charts/ibd-hotpath-300k.svg
+
+  - id: differential-coverage
+    kind: timeline
+    title: Mainnet differential coverage by block height
+    measure: Mainnet height span completed by operator Phase 1 and Phase 2 differential runs
+    output: src/images/charts/differential-coverage.svg

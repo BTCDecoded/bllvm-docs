@@ -227,6 +227,38 @@ class RenderChartsTest(unittest.TestCase):
         finally:
             path.unlink()
 
+    def test_ibd_and_differential_charts_render(self):
+        rendered = rc.outputs()
+        ram_svg = rendered[ROOT / "src/images/charts/ibd-ram-tiers.svg"]
+        self.assertIn("IBD host RAM tier defaults", ram_svg)
+        self.assertIn("P9 RAM index cap (GiB)", ram_svg)
+        self.assertIn(">16<", ram_svg)
+
+        hot_svg = rendered[ROOT / "src/images/charts/ibd-hotpath-300k.svg"]
+        self.assertIn("IBD hot-path throughput at 300k mainnet snapshot", hot_svg)
+        self.assertIn("2026-12-15", hot_svg)
+        self.assertIn(">915.10<", hot_svg)
+
+        diff_svg = rendered[ROOT / "src/images/charts/differential-coverage.svg"]
+        self.assertIn("Mainnet differential coverage by block height", diff_svg)
+        self.assertIn("912,723", diff_svg)
+        self.assertIn("SegWit", diff_svg)
+        self.assertIn("Taproot", diff_svg)
+
+    def test_every_generated_svg_is_referenced_in_src(self):
+        md_corpus = "\n".join(
+            p.read_text(encoding="utf-8") for p in (ROOT / "src").rglob("*.md")
+        )
+        svg_dir = ROOT / "src/images/charts"
+        svgs = sorted(p.name for p in svg_dir.glob("*.svg"))
+        self.assertGreaterEqual(len(svgs), 9)
+        for name in svgs:
+            self.assertIn(
+                f"images/charts/{name}",
+                md_corpus,
+                f"chart SVG {name} is not referenced by any page in src/",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

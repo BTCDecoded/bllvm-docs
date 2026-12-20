@@ -1,0 +1,25 @@
+status: measured
+measured_at: "2026-11-18"
+dated: false
+source: "Operator full-chain run through Extra block-cache tip (~912,723). Later tips are unrun; not CI-gated."
+domain_max: 960000
+milestones:
+  - label: "BIP 34"
+    height: 227931
+  - label: "SegWit"
+    height: 481824
+  - label: "Taproot"
+    height: 709632
+  - label: "Extra tip"
+    height: 912723
+lanes:
+  - name: "Phase 1: scripts"
+    detail: "sort_merge_test step 6"
+    start: 0
+    end: 912723
+    color: "#5dcaa5"
+  - name: "Phase 2: connect_block"
+    detail: "vs libbitcoinkernel"
+    start: 0
+    end: 912723
+    color: "#7eb6e8"

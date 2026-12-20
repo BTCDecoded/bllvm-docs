@@ -251,7 +251,7 @@ BLVM targets **common Bitcoin Core JSON-RPC** shapes for interoperability (ckpoo
 | `verifychain` | Verify blockchain database |
 | `getblockfilter` | Block filter (BIP158) |
 | `getindexinfo` | Index status |
-| `getblockchainstate` | Extended chain state |
+| `getblockchainstate` | Extended chain state, including the `softforks` object (`p2mr` and related experimental activations appear when configured) |
 | `invalidateblock` / `reconsiderblock` | Mark block invalid / reconsider |
 | `waitfornewblock` / `waitforblock` / `waitforblockheight` | Block wait helpers |
 | `getchaintips` | All known tips |
