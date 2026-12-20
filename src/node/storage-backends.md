@@ -4,7 +4,7 @@
 
 Persistent node storage is split between an **embedded key-value engine** (headers, chainstate metadata, UTXO store, indexes, and 24-byte flat-file locators) and **flat append-only files** (raw block bodies `blkNNNNN.dat`, undo logs `revNNNNN.dat`, and the IBD age-tiered UTXO engine under `ibd_engine/`).
 
-When `database_backend = "auto"` (the default), the embedded KV engine is chosen by **build features** via `default_backend()`—not by host OS. **heed3 (LMDB)** wins when compiled in, followed by **RocksDB**, then **redb**. **`blvm` and `blvm-node` default features enable `heed3` only**; `rocksdb` and `redb` are opt-in features. Every release artifact therefore resolves `auto` → **`heed3`**.
+When `database_backend = "auto"` (the default), the embedded KV engine is chosen by **build features** via `default_backend()`—not by host OS. **heed3 (LMDB)** wins when compiled in, followed by **RocksDB**, then **redb**. **`blvm` and `blvm-node` default features enable `heed3` and `rocksdb`**. `redb` stays opt-in. A default build still resolves `auto` → **`heed3`**, because heed3 is compiled in. aarch64 and musl release builds leave `rocksdb` off and also resolve `auto` → **`heed3`**.
 
 The three engines are isolated inside one crate, **`blvm-storage-fence`** (`blvm-node/crates/blvm-storage-fence`). It is the only crate that depends on `heed3`, `redb`, and `rocksdb`. TidesDB was removed in `blvm-node` `6dd5964`, and `sled` was dropped from `blvm-storage-fence` (`sled = []` remains only as an empty compatibility feature in `blvm-node/Cargo.toml`).
 
@@ -31,7 +31,7 @@ flowchart LR
 | Backend | `auto` rank | Production | Core migrate | Notes |
 |---------|-------------|------------|--------------|-------|
 | **heed3** (LMDB) | 1st (default and release builds) | Yes | No | `{datadir}/heed3/`; needs `liblmdb` |
-| **rocksdb** | 2nd | Yes | **Yes** | Opt-in `rocksdb` feature; needs `libclang` |
+| **rocksdb** | 2nd | Yes | **Yes** | Default `rocksdb` feature; needs `libclang`. Off `minimal`, aarch64, and musl release builds |
 | **redb** | 3rd | Yes | No | Opt-in `redb` feature; pure Rust |
 
 ### heed3 (LMDB `mdb.master3`)
@@ -56,12 +56,12 @@ max_readers = 512
 
 **Existing RocksDB datadir:** `auto` on a tree that already has `{datadir}/rocksdb/` does not migrate it. Use a fresh datadir for `heed3`, or set `database_backend = "rocksdb"` to keep the existing store.
 
-### rocksdb (opt-in; Core migration)
+### rocksdb (default; Core migration)
 
-**RocksDB** is available when built with `--features rocksdb`. It is not in the `blvm` or `blvm-node` default features and not in the release builds. Use `database_backend = "rocksdb"` to keep a RocksDB store, or build with `rocksdb` when importing a Bitcoin Core LevelDB chainstate:
+**RocksDB** is in the `blvm` and `blvm-node` default features. `auto` still opens heed3 when both are compiled. Use `database_backend = "rocksdb"` to keep a RocksDB store. Core LevelDB import needs this feature. Linux x86_64 and Windows base release builds include it. aarch64, musl, `minimal`, and the Nix package leave it off.
 
 - **Build**: Requires system `libclang` / LLVM for `librocksdb-sys`
-- **Feature**: `rocksdb` (opt-in)
+- **Feature**: `rocksdb` (default; off `minimal`)
 - **Note**: `rocksdb` and `erlay` features are mutually exclusive in this tree.
 
 ### redb (pure Rust)
@@ -91,7 +91,7 @@ flowchart TD
     OPEN -->|Yes| RUN[Store under data_dir]
 ```
 
-**Core chainstate import** requires the **`rocksdb`** feature (`blvm migrate core` / auto-migrate), independent of `auto` selection above. Release binaries do not compile `rocksdb`, so Core chainstate import requires a source build with `--features rocksdb` (the LevelDB reader in `storage/bitcoin_core_leveldb.rs` is gated behind that feature).
+**Core chainstate import** requires the **`rocksdb`** feature (`blvm migrate core` / auto-migrate), independent of `auto` selection above. Linux x86_64 and Windows base release builds compile it. aarch64, musl, `minimal`, and the Nix package do not; those builds need a source build with `--features rocksdb` (the LevelDB reader in `storage/bitcoin_core_leveldb.rs` is gated behind that feature).
 
 ### Selection order (`auto`)
 
@@ -111,7 +111,7 @@ Bitcoin Core **`chainstate/`** uses **LevelDB** (`.ldb` / `.log` files). BLVM’
 | Mixed or corrupt index (`.ldb` + stray `.sst`, wrong magic) | Migration fails: stop the node, back up the datadir, fix or use a fresh Core sync |
 | Existing `{datadir}/heed3/` or `rocksdb/` BLVM store | Core drop-in does **not** overwrite; use a fresh datadir or explicit backend choice |
 
-A build without the `rocksdb` feature cannot import a Core chainstate. That includes the release binaries and a default-feature build. Sync from peers, or build from source with `--features rocksdb`.
+A build without the `rocksdb` feature cannot import a Core chainstate. That includes aarch64 and musl release binaries, `blvm-minimal`, and the Nix package. A default-feature build includes the feature. Sync from peers when the binary was built without it.
 
 See [Starting from a Bitcoin Core datadir](operations.md#starting-from-a-bitcoin-core-datadir) and [Troubleshooting: Corrupted database](../appendices/troubleshooting.md#corrupted-database).
 
@@ -153,7 +153,7 @@ pub trait Tree: Send + Sync {
 ### Building with RocksDB
 
 ```bash
-cargo build -p blvm-node --features rocksdb
+cargo build -p blvm-node
 ```
 
 System requirements: `libclang` (`libclang-dev` on Debian/Ubuntu, `clang` on Arch, `llvm` on macOS).
@@ -162,7 +162,7 @@ System requirements: `libclang` (`libclang-dev` on Debian/Ubuntu, `clang` on Arc
 
 ### Bitcoin Core drop-in (migrate on start)
 
-With a source build enabling `--features rocksdb`, point `--data-dir` at a **synced Core** tree (`chainstate/` + `blocks/`) to import once into `<datadir>/blvm/`. Stop `bitcoind` first and match `--network` to the datadir.
+With a build that includes `rocksdb` (the default `blvm` build does), point `--data-dir` at a **synced Core** tree (`chainstate/` + `blocks/`) to import once into `<datadir>/blvm/`. Stop `bitcoind` first and match `--network` to the datadir.
 
 **Operator steps:** [Starting from a Bitcoin Core datadir](operations.md#starting-from-a-bitcoin-core-datadir). **Flags and ENV:** [Bitcoin Core drop-in](configuration.md#bitcoin-core-drop-in). **Config keys:** `storage.auto_migrate_core`, `core_migrate_destination`, `storage.reuse_core_block_files`.
 

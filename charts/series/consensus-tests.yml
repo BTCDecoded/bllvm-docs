@@ -1,5 +1,5 @@
 status: measured
-measured_at: "2026-11-18"
+measured_at: "2026-12-20"
 dated: false
 source: "Test functions in blvm-consensus, by area."
 unit: tests
@@ -19,4 +19,4 @@ categories:
 tones: [measured, measured, measured, measured, measured, measured, measured, measured, measured, measured, measured, measured]
 series:
   - name: Test functions
-    values: [644, 420, 301, 184, 171, 147, 115, 104, 92, 63, 62, 50]
+    values: [669, 371, 221, 213, 170, 192, 252, 83, 40, 32, 62, 178]

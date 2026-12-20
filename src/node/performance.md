@@ -22,21 +22,21 @@ Full end-to-end architecture, thread map, `MemoryGuard` tiers, and crash-recover
 3. **Flat-file block & undo streaming:** `blkNNNNN.dat` and `revNNNNN.dat` append sequentially with `POSIX_FADV_DONTNEED` eviction, SIMD-accelerated CRC32, and batched `fdatasync` ahead of 24-byte `BLVF`/`BLVR` LMDB locators.
 4. **Age-tiered UTXO engine + `P9` 64-shard RAM index:** `BLVM_IBD_RAM_INDEX` defaults to `auto` (`Disabled` `<16 GiB`, `BoundedCache` `16–32 GiB`, `FullResident` `>=32 GiB` up to `16 GiB` cap), eliminating `DiskIndex` random preads during the dense 800k–950k UTXO cliff.
 5. **Dual-slot commit sealing (`.commit_a` / `.commit_b`):** Replaces periodic checkpoint exports (which previously added **527.3 s** of periodic stall across a full mainnet run) with a bounded WAL and background durability sealer.
-6. **Hardware-scaled validation workers (`P10`):** Scales `ibd-val-worker-*` automatically (`6` on `<16 GiB`, `16` on `16–64 GiB`, up to `30` on `>=64 GiB` hosts) while skipping undo/delta allocations below the 288-block undo horizon.
+6. **Hardware-scaled validation workers (`P10`):** Scales `ibd-val-worker-*` from host RAM and CPU count: below 16 GiB, half the CPUs clamped to 1–6; 16–24 GiB and 32–64 GiB, CPUs minus 2 clamped to 4–16; 24–32 GiB, three quarters of the CPUs clamped to 2–16; 64 GiB and above, CPUs minus 2 clamped to 4–30. Undo/delta allocations stay skipped below the 288-block undo horizon.
 
 ### Download scheduling and pipelining
 
-- **`ChunkAssigner` (default, `BLVM_IBD_SCHEDULER=chunk`):** Shared work-stealing chunk queue (`chunk_size` default `16`, `download_timeout_secs` default `30`), slow-peer rotation, and adaptive tip-hole hedging.
+- **`ChunkAssigner` (default, `BLVM_IBD_SCHEDULER=chunk`):** Shared work-stealing chunk queue (`chunk_size` default `128`, `download_timeout_secs` default `30`), slow-peer rotation, and adaptive tip-hole hedging.
 - **`FrontierScheduler` (opt-in, `BLVM_IBD_SCHEDULER=frontier`):** Per-height active window with per-peer and global in-flight caps, single-height frontier hedging (`<= 2` owners, at most 1 active hedge), and helper-peer rotation.
 
 ```toml
 [ibd]
-chunk_size = 16
+chunk_size = 128
 download_timeout_secs = 30
 mode = "parallel"
 eviction = "fifo"
 headers_timeout_secs = 30
-headers_max_failures = 5
+headers_max_failures = 10
 ```
 
 See [IBD UTXO engine](ibd-engine.md) and [Configuration reference: `[ibd]`](../reference/configuration-reference.md#ibd) for the trimmed operator environment variable set.

@@ -11,7 +11,7 @@ On-chain proposal tracking and optional webhook notifications for **`blvm-node`*
 ## Requirements
 
 - `blvm-node` with the module system enabled.
-- **`governance`** compile-time feature on the **`blvm`** build (on by default in **`blvm` default features** / Linux x86_64 release artifacts) for registry bootstrap of pinned modules.
+- **`governance`** compile-time feature on the **`blvm`** build for the Commons client and `NODE_GOVERNANCE`. It is off the `blvm` default features and off Linux x86_64 and Windows base release artifacts. aarch64 and musl release builds enable it through `scripts/ci-portable-cross-features.sh`.
 - Module pinned in **`registry/modules.json`** or built locally.
 
 ## Loading

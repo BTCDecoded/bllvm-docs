@@ -28,6 +28,7 @@ The Orange Paper is the spec. This manual is what the code does and how to run t
 - **[blvm-protocol](protocol/overview.md)** is the wire format.
 - **[blvm-node](node/overview.md)** stores the chain, talks to peers, and serves RPC. Optional pieces are [modules](architecture/module-system.md).
 - **[blvm-sdk](sdk/overview.md)** is how you write a module.
+- **[Commons Node](getting-started/commons-node.md)** is the browser console for watching or managing a node.
 - **[Governance](governance/overview.md)** is the published review rules. Enforcement is off.
 
 This manual is the BLVM section of [docs.btcdecoded.org](https://docs.btcdecoded.org/blvm/). The search box is at the top of every page.

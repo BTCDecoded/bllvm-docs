@@ -16,7 +16,7 @@ Each bar is the production attribute count for that area.
 
 ![Consensus test functions](../images/charts/consensus-tests.svg)
 
-The bars partition the 2,353 test functions. The property-test area is 184 of them. Counted from `#[test]` and `#[tokio::test]`. The 187 counts proptest properties. The property-test area includes the Orange Paper property file, which compares results with the Orange Paper formulas. The fuzz harnesses in the counts above run beside this count.
+The bars partition the 2,483 test functions. The property-test area is 213 of them. Counted from `#[test]` and `#[tokio::test]`. Inline tests are the 669 functions under `src/`. The 187 counts proptest properties. The property-test area includes the Orange Paper property file, which compares results with the Orange Paper formulas. The fuzz harnesses in the counts above run beside this count.
 
 ## Specification
 

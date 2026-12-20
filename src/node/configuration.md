@@ -172,7 +172,7 @@ ENV and reference: [Configuration Reference](../reference/configuration-referenc
 
 ## Storage Backends
 
-`database_backend = "auto"` selects heed3 when that feature is compiled in, then RocksDB, Redb, and Sled. Naming `heed3`, `rocksdb`, `redb`, or `sled` forces that backend, and the binary has to be built with the feature. Release builds compile heed3. How a backend behaves is on [Storage Backends](storage-backends.md). Cache, indexing, and pruning keys are [`[storage]`](../reference/configuration-reference.md#storage).
+`database_backend = "auto"` selects heed3 when that feature is compiled in, then RocksDB, then redb. Naming `heed3`, `rocksdb`, or `redb` forces that backend, and the binary has to be built with the feature. `sled` is a retired empty feature and does not open a store. Default builds compile heed3 and rocksdb; `auto` still opens heed3. How a backend behaves is on [Storage Backends](storage-backends.md). Cache, indexing, and pruning keys are [`[storage]`](../reference/configuration-reference.md#storage).
 
 The pruning default is aggressive and expects UTXO commitments. Set `mode = "normal"` or `mode = "disabled"` unless the `utxo-commitments` feature is in the binary. `keep_blocks` is the trailing window (default 288). Pruning stops the node from serving the blocks it deleted.
 

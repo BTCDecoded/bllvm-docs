@@ -1,5 +1,5 @@
 status: measured
-measured_at: "2026-11-14"
+measured_at: "2026-12-20"
 dated: false
 source: "Production attributes by area."
 print_sum: true
@@ -9,4 +9,4 @@ tones: [measured, measured, measured, measured, measured, measured, measured, me
 series:
   - name: Production attributes
     color: "#7eb6e8"
-    values: [18, 18, 40, 10, 8, 8, 13, 2, 5, 12, 10, 16]
+    values: [38, 16, 26, 6, 8, 8, 31, 2, 5, 6, 10, 17]

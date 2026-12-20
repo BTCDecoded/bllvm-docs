@@ -143,7 +143,7 @@ class RenderChartsTest(unittest.TestCase):
                 "measure": "Headline counts. Each figure has its own list",
             }
         )
-        for value in ("281", "13", "93", "34/34", "2,353", "187", "63", "16", "1"):
+        for value in ("318", "13", "93", "43/43", "2,483", "187", "63", "17", "1"):
             self.assertIn(f">{value}<", svg)
         self.assertIn("Mutation-checked functions", svg)
         self.assertIn("Spec-locked functions", svg)
@@ -161,8 +161,8 @@ class RenderChartsTest(unittest.TestCase):
                 "unit": "tests",
             }
         )
-        shown = [644, 420, 301, 184, 171, 147, 115, 104, 92, 63, 62, 50]
-        self.assertEqual(sum(shown), 2353)
+        shown = [669, 371, 221, 213, 170, 192, 252, 83, 40, 32, 62, 178]
+        self.assertEqual(sum(shown), 2483)
         for count in shown:
             self.assertIn(f">{count}<", svg)
         self.assertIn("Script, witness, sighash", svg)

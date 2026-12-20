@@ -79,10 +79,11 @@ Below the undo retention horizon (`BLVM_IBD_UNDO_HORIZON`, default `288` blocks 
 
 | Host effective RAM | `P9` RAM index (`auto`) | Default validation workers | `MemoryGuard` behaviour |
 |---|---|---|---|
-| `< 16 GiB` | `Disabled` (LSM `MemoryRun` + `DiskIndex`) | `6` | Tighter `max_ahead` and dynamic spill/trim for 4–8 GiB hosts |
-| `16–32 GiB` | `BoundedCache` (capped subset) | `16` | Sheds cache under `Critical` / `Emergency` pressure |
-| `32–64 GiB` | `FullResident` (up to `16 GiB` cap) | `16` | Sheds cleanly on `Emergency` and falls back to LSM |
-| `>= 64 GiB` | `FullResident` (up to `16 GiB` cap) | `cpus - 2`, clamped `4..=30` | Full concurrency with `MemoryGuard` pressure backstop |
+| `< 16 GiB` | `Disabled` (LSM `MemoryRun` + `DiskIndex`) | half the CPUs, clamped `1..=6` | Tighter `max_ahead` and dynamic spill/trim for 4–8 GiB hosts |
+| `16–24 GiB` | `BoundedCache` (2–6 GiB, scaled) | `cpus - 2`, clamped `4..=16` | Sheds cache under `Critical` / `Emergency` pressure |
+| `24–32 GiB` | `BoundedCache` (2–6 GiB, scaled) | three quarters of the CPUs, clamped `2..=16` | Sheds cache under `Critical` / `Emergency` pressure |
+| `32–64 GiB` | `FullResident` (8–16 GiB cap) | `cpus - 2`, clamped `4..=16` | Sheds cleanly on `Emergency` and falls back to LSM |
+| `>= 64 GiB` | `FullResident` (8–16 GiB cap) | `cpus - 2`, clamped `4..=30` | Full concurrency with `MemoryGuard` pressure backstop |
 
 | `PressureLevel` | Action |
 |---|---|

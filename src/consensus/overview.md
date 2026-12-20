@@ -10,7 +10,7 @@ The layer implements rules from the [Orange Paper](../reference/orange-paper.md)
 
 ## Relationship to the Orange Paper
 
-The Orange Paper is the **specification** (implementation-agnostic IR). **blvm-consensus** is the **implementation**, **validated against** that spec, not generated from it. Optimization passes speed the code without changing specified meaning; see [Optimization passes](#optimization-passes).
+The Orange Paper is the **specification** (implementation-agnostic IR). **blvm-consensus** is the **implementation**, **validated against** that spec, not generated from it. The Orange Paper [specification tiers](../reference/orange-paper.md#specification-tiers) classify those rules by observable effect. Optimization passes speed the code without changing specified meaning; see [Optimization passes](#optimization-passes).
 
 **Chain of trust:** `Orange Paper → blvm-consensus → tests + spec-lock → node deployment`
 

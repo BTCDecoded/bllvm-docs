@@ -81,7 +81,7 @@ flowchart TB
 
 **BLVM Specification Lock** runs a single **`verify`** pass over all spec-locked functions and merged `F_*` formula registry rows.
 
-**Coverage snapshot** (`#[spec_locked]` attributes in source at consensus f63c328, node 36bb40c, protocol 0bc9307, including `cfg_attr(feature = "spec-lock", spec_locked(...))` forms; re-run `cargo spec-lock coverage` for contract totals):
+**Coverage snapshot** (`cargo spec-lock coverage --format json` on consensus `c0a3571`, node `a5d650e`, and protocol `3dbe22f`: `total_spec_locked` 318, 8, and 8. The count includes `cfg_attr(feature = "spec-lock", spec_locked(...))` forms. Re-run the command for contract totals):
 
 The `#[spec_locked]` attributes are the surface Z3 checks. A green `verify` run means Z3 discharged those contracts. The counted surface is on [Assurance](assurance.md). The body proofs are named in the [consensus verification guide](https://github.com/BTCDecoded/blvm-consensus/blob/main/docs/VERIFICATION.md). The mutation gate is recorded in that guide and in [MUTATION_COVERAGE.md](https://github.com/BTCDecoded/blvm-spec-lock/blob/main/docs/MUTATION_COVERAGE.md).
 
@@ -117,11 +117,13 @@ cargo spec-lock verify --subsystem economic --crate-path . --spec-path ../blvm-s
 
 There is no `--tier` flag. CI runs one full **`verify`** pass on self-hosted runners (`[self-hosted, Linux, X64, builds]`): **`check-drift`** (with **`--scoped-unparseables`**, and **`--scoped-formulas`** when the installed CLI supports it), then **`verify`** with **`--json-out`**. See the [consensus CI workflow](https://github.com/BTCDecoded/blvm-consensus/blob/main/.github/workflows/ci.yml) and [spec-lock dependency guide](https://github.com/BTCDecoded/blvm-consensus/blob/main/SPEC_LOCK_DEPENDENCY.md).
 
-**Proof rigor** (policy classification, not separate runner pools): [verification-tiers.toml](https://github.com/BTCDecoded/blvm-consensus/blob/main/verification-tiers.toml) groups functions by expected proof depth:
+**Proof rigor** (policy classification, not separate runner pools): [verification-tiers.toml](https://github.com/BTCDecoded/blvm-consensus/blob/main/verification-tiers.toml) groups functions by expected proof depth. These proof-depth groups are not the [Orange Paper specification tiers](../reference/orange-paper.md#specification-tiers).
 
 - **Tier 1**: Full Z3 body proof required (subsidy, PoW, reorg primitives)
 - **Tier 2**: Invariant + proptest coverage for complex bodies
 - **Tier 3**: Differential equivalence harnesses (crypto backends, FFI boundaries)
+
+The Orange Paper specification tiers classify rules by observable mainnet effect. T1 is mainnet consensus. T4 holds inactive proposals, including the experimental §11.6 post-quantum rules once they are added to the classification table.
 
 Local development uses the same **`verify`** command as CI. For property tests, fuzz, MIRI, and the full test matrix, see [Testing Infrastructure](../development/testing.md).
 

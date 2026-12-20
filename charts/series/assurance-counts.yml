@@ -1,21 +1,21 @@
 status: measured
-measured_at: "2026-11-18"
+measured_at: "2026-12-20"
 dated: false
 source: "Each figure is its own list."
 groups:
   - name: Rust contracts
     items:
-      - value: "281"
+      - value: "318"
         label: Spec-locked functions
       - value: "13"
         label: Proved from the body
       - value: "93"
         label: Mutation-checked functions
-      - value: "34/34"
+      - value: "43/43"
         label: Mutation, tool list
   - name: Tests
     items:
-      - value: "2,353"
+      - value: "2,483"
         label: Test functions
       - value: "187"
         label: Proptest properties
@@ -23,7 +23,7 @@ groups:
         label: Fuzz harnesses
   - name: Spec model
     items:
-      - value: "16"
+      - value: "17"
         label: Lean proofs
       - value: "1"
         label: Also checked in Rust

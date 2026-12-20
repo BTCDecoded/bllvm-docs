@@ -26,8 +26,8 @@ python3 scripts/test_render_charts.py
 | `multisig-sensitivity` | Quorum capture for the published signature counts | `quorum-capture`, from `repository-layers.yml`. The old sensitivity PNG is pinned and not embedded |
 | `audit-completeness` | Commons audit controls: designed or absent | `charts/series/audit-completeness.yml` |
 | `assurance-counts` | Headline locks, as cards. Spec lock, body proofs, both mutation lists, tests, proptest properties, fuzz, Lean proofs, and the one sentence also checked in Rust | `charts/series/assurance-counts.yml` |
-| `consensus-tests` | Test functions in blvm-consensus, by area. 187 are proptest properties. 63 fuzz harnesses are not in the bars | `charts/series/consensus-tests.yml` |
-| `consensus-coverage` | Production spec_locked attributes by area. The footnote is the sum of the bars | `charts/series/consensus-coverage.yml` |
+| `consensus-tests` | Test functions in blvm-consensus, by area. Inline tests are the functions under `src/`. 187 are proptest properties. 63 fuzz harnesses are not in the bars | `charts/series/consensus-tests.yml` |
+| `consensus-coverage` | Production spec_locked attributes by area. Witness fixtures stay in the 318 headline and out of these bars. Block is `block/`, `bip_validation`, `version_bits`, `mining`, and `signet`. Tx is `transaction` and `transaction_hash`. Script is `script/`, `sigop`, and `bip119`. Taproot is `taproot`, `activation`, `bip348`, and the experimental `p521`, `csmux`, and `shrincs` files. Locktime is `locktime`, `sequence_locks`, and `bip113`. Root is `lib.rs`. The footnote is the sum of the bars | `charts/series/consensus-coverage.yml` |
 
 ## Adding a measurement
 

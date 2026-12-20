@@ -2,7 +2,7 @@
 
 ## Overview
 
-Bitcoin Commons uses Nostr (Notes and Other Stuff Transmitted by Relays) for real-time transparency and decentralized governance communication. The system includes a multi-bot architecture for different types of announcements and status updates.
+Bitcoin Commons designs Nostr (Notes and Other Stuff Transmitted by Relays) for governance transparency. The written schedule is published. Enforcement is off, and the keys are test keys. See [Governance Overview](overview.md).
 
 ## Purpose
 

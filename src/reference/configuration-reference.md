@@ -75,7 +75,7 @@ The node selects the estimator with `estimator` and `fallback`. The example is o
 
 ## `[ibd]`
 
-Operator surface, including `dump_dir`. Fields: `chunk_size` (default `16`), `download_timeout_secs`, `mode`, `preferred_peers`, `max_ahead_blocks`, `memory_only`, `dump_dir`, `snapshot_dir`, `yield_interval`, `eviction`, `earliest_first`, `prefetch_workers`, `prefetch_queue_size`, `utxo_prefetch_lookahead`, `max_blocks_in_transit_per_peer`, `headers_timeout_secs`, `headers_max_failures`, `dedicated`, `muhash_persist_interval`.
+Operator surface, including `dump_dir`. Fields: `chunk_size` (default `128`), `download_timeout_secs`, `mode`, `preferred_peers`, `max_ahead_blocks`, `memory_only`, `dump_dir`, `snapshot_dir`, `yield_interval`, `eviction`, `earliest_first`, `prefetch_workers`, `prefetch_queue_size`, `utxo_prefetch_lookahead`, `max_blocks_in_transit_per_peer`, `headers_timeout_secs`, `headers_max_failures` (default `10`), `dedicated`, `muhash_persist_interval`.
 
 Runtime rollout switches (`BLVM_IBD_RAM_INDEX`, `BLVM_IBD_SCHEDULER`, `BLVM_IBD_RSS_BUDGET_MB`, `BLVM_IBD_COMMIT_INTERVAL_BLOCKS`, `BLVM_IBD_UNDO_HORIZON`) remain environment variables. Legacy checkpoint-export paths and 202 experiment toggles were retired; see [IBD UTXO engine: Operator environment variables](../node/ibd-engine.md#operator-environment-variables) and `blvm-node/docs/IBD_ENV_VARS.md`.
 
