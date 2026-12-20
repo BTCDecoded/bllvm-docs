@@ -2,9 +2,7 @@
 
 ## Overview
 
-The Stratum V2 module (`blvm-stratum-v2`) implements [Stratum V2 mining protocol](../node/mining-stratum-v2.md) support: server, pool management, and job distribution.
-
-**Note**: Merge mining is available as a separate paid plugin module (`blvm-merge-mining`) that integrates with the Stratum V2 module. It is not built into the Stratum V2 module itself.
+The Stratum V2 module (`blvm-stratum-v2`) implements [Stratum V2 mining protocol](../node/mining-stratum-v2.md) support: server, pool management, and job distribution. For merge mining, see [Merge Mining (Separate Plugin)](#merge-mining-separate-plugin) below.
 
 ## Features
 
@@ -123,8 +121,6 @@ Shipped **`version`** is in each release’s `module.toml` and **`registry/modul
 
 The module publishes no node `EventType`. `ShareSubmitted`, `MiningJobCreated`, `StratumClientConnected`, and `StratumClientDisconnected` became reserved node slots in `blvm-node` e292087; `blvm-stratum-v2` 0889fc1 removed their subscriptions and best-effort publishes.
 
-**Note**: Merge mining events (such as `MergeMiningReward`) are published by the separate `blvm-merge-mining` module, not by this module.
-
 ## Stratum V2 Protocol
 
 The Stratum V2 **specification** defines binary TLV framing, optional encryption, and (in some deployments) multiplexed transports. In this stack, **`blvm-stratum-v2`** binds **`listen_addr`** for **miner TCP**; **`blvm-node`** may **demux Stratum-shaped TLV on P2P** into **`StratumV2MessageReceived`** when the `stratum-v2` feature is enabled ([Stratum V2 mining](../node/mining-stratum-v2.md)). **TLS**, **QUIC**, or stream multiplexing apply only if **your deployment** actually uses those stacks.
@@ -160,8 +156,6 @@ Once installed and configured, the module typically:
 3. Optionally handles **P2P-delivered** Stratum-shaped traffic when the node publishes **`StratumV2MessageReceived`** (`stratum-v2` feature on the node)
 4. Creates and distributes mining jobs to connected miners
 5. Tracks mining rewards via share and block submission paths
-
-**Note**: Merge mining is handled by a separate module (`blvm-merge-mining`) that integrates with this module.
 
 **P2P path**: With the node’s `stratum-v2` feature, the network layer may classify inbound bytes as Stratum V2 TLV and dispatch **`StratumV2MessageReceived`**; that path does **not** replace the module’s miner listener. Firewalls and `listen_addr` still matter for miners connecting to the module.
 

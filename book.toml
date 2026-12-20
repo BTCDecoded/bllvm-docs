@@ -36,6 +36,9 @@ heading-split-level = 3
 editable = false
 copyable = true
 
+[output.html.redirect]
+"consensus/mathematical-specifications.html" = "overview.html#mathematical-specifications"
+
 [preprocessor.governance-vars]
 command = "mdbook-governance-vars"
 after = ["links"]

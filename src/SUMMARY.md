@@ -8,10 +8,9 @@
 - [Developer guide](getting-started/developer-guide.md)
 - [Operators]()
   - [Installation](getting-started/installation.md)
+  - [Commons Node (Web Console)](getting-started/commons-node.md)
   - [Quick Start](getting-started/quick-start.md)
   - [First Node Setup](getting-started/first-node.md)
-- [Developers]()
-  - [Building your first module](getting-started/first-module.md)
 
 # Architecture
 
@@ -28,8 +27,8 @@
 
 - [Assurance](consensus/assurance.md)
 - [Overview](consensus/overview.md)
-- [Mathematical specifications](consensus/mathematical-specifications.md)
 - [Formal verification](consensus/formal-verification.md)
+- [Experimental post-quantum](consensus/post-quantum.md)
 
 # Protocol
 
@@ -60,8 +59,7 @@
 - [Mining]()
   - [Mining integration](node/mining.md)
   - [Stratum V2 and merge mining](node/mining-stratum-v2.md)
-- [Performance]()
-  - [Performance optimizations](node/performance.md)
+- [Performance](node/performance.md)
 
 # Security
 
@@ -72,6 +70,7 @@
 # SDK and modules
 
 - [SDK overview](sdk/overview.md)
+- [Building your first module](getting-started/first-module.md)
 - [Building modules](sdk/module-development.md)
 - [API reference](sdk/api-reference.md)
 - [Examples](sdk/examples.md)
@@ -90,6 +89,7 @@
   - [Fee estimators](modules/fees.md)
   - [Upstream connectors](modules/upstream.md)
   - [Governance module](modules/governance-module.md)
+  - [Payment module](modules/payment.md)
   - [Marketplace](modules/marketplace-module.md)
 
 # Governance

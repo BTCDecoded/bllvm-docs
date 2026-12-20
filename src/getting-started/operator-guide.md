@@ -4,14 +4,15 @@
 
 How-to hub for running a BLVM node. You do not need the Consensus, Protocol, or Governance sections for day-to-day operations.
 
-**New to BLVM?** [Installation](installation.md) → [Quick Start](quick-start.md) (regtest, ~5 minutes) → this page for ongoing tasks.
+**New to BLVM?** [Installation](installation.md) → [Commons Node](commons-node.md) (browser console) or [Quick Start](quick-start.md) (regtest CLI, ~5 minutes) → this page for ongoing tasks.
 
-The `blvm` binary speaks Bitcoin Core JSON-RPC. Script history is `blvm-index`. The node binds Electrum and Esplora. An unset `[services]` `listen` does not open a port. See [First Node Setup](first-node.md). Payment, vault, pool, and congestion methods are the separate `blvm-payment` process: `createpaymentrequest`, `createcovenantproof`, `getpaymentstate`, `listpayments`, `verifyonchainpayment`, `verifyonchainpaymentbytx`, `verifycovenantproof`, `createvault`, `unvault`, `withdrawfromvault`, `getvaultstate`, `createpool`, `joinpool`, `distributepool`, `getpoolstate`, `createbatch`, `addtobatch`, `getcongestion`, `getcongestionmetrics`, and `broadcastbatch`. The default node answers those names with method-not-found until that module is loaded. It is not in the default module set. Chain and mempool reads go through the node API. A `merchant_key` in the module `config.toml` signs a peer payment acknowledgement.
+The `blvm` binary speaks Bitcoin Core JSON-RPC. Script history is handled by [`blvm-index`](../modules/wallet-index.md) (the node binds Electrum and Esplora only when `[services]` `listen` is set). Payment, vault, pool, and congestion RPC methods live in the optional [`blvm-payment`](../modules/payment.md) module and return `method not found` until that module is loaded.
 
 ## First sync and daily run
 
 | Task | Guide |
 |------|--------|
+| Guided browser console (Standalone or Managed) | [Commons Node](commons-node.md) |
 | Config, RPC verify, and mainnet IBD | [First Node Setup](first-node.md) ([mainnet IBD](first-node.md#mainnet-initial-sync)) |
 | Regtest local dev (5 min) | [Quick Start](quick-start.md) |
 | Start / stop / backup | [Node Operations](../node/operations.md) |
@@ -31,7 +32,7 @@ Mainnet first sync touches several docs, use this map instead of reading them in
 | Age-tiered UTXO store | [IBD UTXO engine](../node/ibd-engine.md) |
 | Bandwidth limits when **serving** peers during their IBD | [IBD bandwidth protection](../node/ibd-protection.md) |
 | Stuck, slow, or quiet sync | [Troubleshooting: Mainnet IBD](../appendices/troubleshooting.md#mainnet-ibd) |
-| `[ibd]` keys and `BLVM_IBD_*` env vars | [Configuration Reference: IBD](../reference/configuration-reference.md#ibd-configuration) |
+| `[ibd]` keys and `BLVM_IBD_*` env vars | [Configuration Reference: IBD](../reference/configuration-reference.md#ibd) |
 
 ## Security before mainnet
 

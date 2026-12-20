@@ -1,0 +1,12 @@
+status: measured
+measured_at: "2026-12-15"
+source: "blvm-node 300k mainnet snapshot (32-core, 91 GiB RAM, --noassumevalid)."
+unit: "blocks/sec"
+categories:
+  - "Baseline (pre-P9)"
+  - "+ P9 64-shard RAM index"
+  - "+ P9/P10 fast path (16w)"
+tones: [open, measured, proved]
+series:
+  - name: "Mean throughput (blocks/sec)"
+    values: [669.2, 780.7, 915.1]

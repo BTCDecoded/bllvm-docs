@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'src/**'
+      - 'charts/**'
       - 'book.toml'
       - 'custom.css'
       - 'mdbook-governance-vars/**'

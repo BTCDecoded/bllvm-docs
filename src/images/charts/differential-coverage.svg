@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" width="760" height="240">
+<title>Mainnet differential coverage by block height</title>
+<desc>Mainnet height span completed by operator Phase 1 and Phase 2 differential runs Operator full-chain run through Extra block-cache tip (~912,723). Later tips are unrun; not CI-gated</desc>
+<rect width="100%" height="100%" fill="#161923"/>
+<text x="24" y="32" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="18" font-weight="650">Mainnet differential coverage by block height</text>
+<text x="24" y="100" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Phase 1: scripts</text>
+<text x="24" y="115" fill="#8e90a8" font-family="system-ui,sans-serif" font-size="11">sort_merge_test step 6</text>
+<rect x="196" y="90" width="536" height="24" rx="4" fill="#23273a" stroke="#505274" stroke-width="1"/>
+<rect x="196.0" y="90" width="509.6" height="24" rx="4" fill="#5dcaa5" fill-opacity="0.85"/>
+<text x="206.0" y="106" fill="#0f1320" font-family="system-ui,sans-serif" font-size="12" font-weight="650">0 – 912,723</text>
+<text x="24" y="146" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Phase 2: connect_block</text>
+<text x="24" y="161" fill="#8e90a8" font-family="system-ui,sans-serif" font-size="11">vs libbitcoinkernel</text>
+<rect x="196" y="136" width="536" height="24" rx="4" fill="#23273a" stroke="#505274" stroke-width="1"/>
+<rect x="196.0" y="136" width="509.6" height="24" rx="4" fill="#7eb6e8" fill-opacity="0.85"/>
+<text x="206.0" y="152" fill="#0f1320" font-family="system-ui,sans-serif" font-size="12" font-weight="650">0 – 912,723</text>
+<line x1="323.3" y1="76" x2="323.3" y2="178" stroke="#bcbdd0" stroke-opacity="0.55" stroke-dasharray="3 3"/>
+<text x="323.3" y="60" fill="#bcbdd0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11">BIP 34</text>
+<text x="323.3" y="72" fill="#8e90a8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10">227,931</text>
+<line x1="465.0" y1="76" x2="465.0" y2="178" stroke="#bcbdd0" stroke-opacity="0.55" stroke-dasharray="3 3"/>
+<text x="465.0" y="60" fill="#bcbdd0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11">SegWit</text>
+<text x="465.0" y="72" fill="#8e90a8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10">481,824</text>
+<line x1="592.2" y1="76" x2="592.2" y2="178" stroke="#bcbdd0" stroke-opacity="0.55" stroke-dasharray="3 3"/>
+<text x="592.2" y="60" fill="#bcbdd0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11">Taproot</text>
+<text x="592.2" y="72" fill="#8e90a8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10">709,632</text>
+<line x1="705.6" y1="76" x2="705.6" y2="178" stroke="#bcbdd0" stroke-opacity="0.55" stroke-dasharray="3 3"/>
+<text x="701.6" y="60" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="11">Extra tip</text>
+<text x="701.6" y="72" fill="#8e90a8" text-anchor="end" font-family="system-ui,sans-serif" font-size="10">912,723</text>
+<rect x="196" y="184" width="12" height="12" rx="2" fill="#23273a" stroke="#505274" stroke-width="1"/>
+<text x="214" y="194" fill="#8e90a8" font-family="system-ui,sans-serif" font-size="11">Shaded tail (&gt;912,723): unrun on operator full-chain differential</text>
+<text x="24" y="226" fill="#8e90a8" font-family="system-ui,sans-serif" font-size="12">Operator full-chain run through Extra block-cache tip (~912,723). Later tips are unrun; not CI-gated</text>
+</svg>

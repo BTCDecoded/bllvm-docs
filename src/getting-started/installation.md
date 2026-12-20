@@ -1,50 +1,70 @@
 # Installation
 
-Pre-built **`blvm`** binaries, Linux packages, Windows builds, and Docker images are published on GitHub Releases. The book does not pin release numbers: use the install page for the current tag, filenames, and checksum commands.
+Pre-built **`blvm`** binaries, static `musl` builds, Linux packages, Windows builds, Nix flake outputs, Docker images, and the **Commons Node** web console are published on GitHub Releases. The book does not pin rolling release tags: use the install page for the current tag, filenames, and checksum commands.
 
 **Install (downloads + verify):** [btcdecoded.org/install](https://btcdecoded.org/install)
 
-Always verify `checksums.sha256` (or the release checksum file) before running a downloaded artifact.
+Always verify `checksums.sha256` (or run `scripts/verify-release.sh` against the release attestation bundle) before running a downloaded artifact.
 
 ## Platform matrix {#platform-matrix}
 
 | Artifact | Platform | Feature set | Typical use |
 |----------|----------|-------------|-------------|
-| `.deb`, `.rpm`, and Arch packages | Linux **x86_64** and **aarch64**, as published | `blvm` default features (`heed3`, `rest-api`, `compression`, `governance`, `iroh`, `dandelion`, `utxo-commitments`, `sigop`, …). `bip70-http` is not a default | Installs the systemd unit and leaves it disabled |
+| `.deb`, `.rpm`, and Arch packages | Linux **x86_64** and **aarch64** | `blvm` default features (`heed3`, `rest-api`, `compression`, `governance`, `iroh`, `dandelion`, `utxo-commitments`, `sigop`, …). `bip70-http` is not a default | Installs `blvm.service` and the mainnet IBD config. Leaves the unit disabled |
 | Tarballs and standalone binaries | Linux **x86_64** and **aarch64** | Same default features | Binary only |
-| Windows `.exe` / `.zip` | Windows **x86_64** | Same set (`BLVM_COMMON_FEATURES` in `scripts/ci-portable-cross-features.sh`); omits `libc` | Binary only. The WinSW sample is in the repository |
-| Docker | GHCR [ghcr.io/btcdecoded/blvm](https://github.com/BTCDecoded/blvm/pkgs/container/blvm) | Per-release tag | Container ops |
-| `blvm-minimal` | The release archives | heed3 and the production consensus build. No iroh, Dandelion, REST, governance, UTXO commitments, sigop, or module HTTP | No config file loads `minimal-hardened`: no inbound peers, modules off, assume-valid off |
-| Source build | Any supported Rust target | Explicit `--features` | Experimental flags, custom arch |
+| Static `musl` binaries | Linux **x86_64** and **aarch64** | Same default features, statically linked (no CUDA kernels; maintainer rebuild target) | Portable Linux hosts and reproducible verification |
+| Windows `.exe` / `.zip` | Windows **x86_64** | Same set (`BLVM_PORTABLE_CROSS_FEATURES`); omits Unix `libc` | Binary only (WinSW sample in `contrib/init/`) |
+| Docker | GHCR [ghcr.io/btcdecoded/blvm](https://github.com/BTCDecoded/blvm/pkgs/container/blvm) | Per-release tag; runs as uid `61100` | Container ops |
+| Nix flake / NixOS module | Linux **x86_64** and **aarch64** (`github:BTCDecoded/blvm`) | `packages.default` (`heed3`) + `nixosModules.default` (`services.blvm`) | Declarative Linux / NixOS installs |
+| `blvm-minimal` | Release archives | `heed3` and production consensus build. No `iroh`, Dandelion, REST, governance, UTXO commitments, sigop, or module HTTP | No config file loads `minimal-hardened`: no inbound peers, modules off, assume-valid off |
+| **Commons Node** (`blvm-ui`) | Linux, macOS, Windows, Docker, Umbrel, Start9 | Standalone RPC watch or Managed BLVM (Standard or Minimal) | Browser console and guided operator setup |
+| Source build | Any supported Rust target | Explicit `--features` | Experimental flags (`rocksdb`, `p2mr-delving`, `ctv`, …), custom arch |
 
-The Linux `.deb`, `.rpm`, and Arch packages install the systemd unit and leave it disabled. The tarballs, the standalone binaries, and the Windows zip do not. OpenRC, launchd, and the Windows sample stay in the `blvm` repository `contrib/init/`.
+The Linux `.deb`, `.rpm`, and Arch packages install the systemd unit and leave it disabled. On first install they create the `blvm` account, reload systemd, and copy the mainnet IBD config to `/etc/blvm/blvm.toml` when that file is missing. Then run `sudo systemctl enable --now blvm`. Tarballs, standalone binaries, and the Windows zip do not install a unit. OpenRC, launchd, and the Windows WinSW sample stay in `blvm/contrib/init/`.
 
-Details: [Release process: Build variants](../development/release-process.md#build-variants).
+Details: [Release process: Build variants](../development/release-process.md#build-variants) and [Release attestation](../development/release-process.md#release-attestation-and-verification).
 
-Local `cargo build` in the `blvm` repo uses default features unless you pass `--no-default-features` or explicit `--features`.
+## Verifying a release
+
+Every official release publishes checksums, Sigstore build provenance across uploaded files, and a deterministic verification bundle (`blvm-<tag>-verification-bundle.tar.gz`) that pins `source_hash`, `build_config_hash`, and `spec_hash` (`spec_lock_verify.json`).
+
+```bash
+scripts/verify-release.sh --tag <tag> --file blvm-<tag>-linux-x86_64-musl
+```
+
+See [Release attestation and verification](../development/release-process.md#release-attestation-and-verification) for what is currently built versus designed (maintainer signature threshold is currently `0` with no enrolled keys).
+
+## Managed installs and web console
+
+Use **[Commons Node](commons-node.md)** (`BTCDecoded/blvm-ui`) for a browser console that can either watch an existing node over JSON-RPC or download, checksum-verify, and run BLVM (Standard or Minimal) for you—including multi-arch desktop packages, **Umbrel**, and local **Start9** packaging.
 
 ## Experimental build variant {#experimental-variant}
 
-Stable GitHub Releases ship the **base** binary set per tag (platform-specific features: see [Release process: Build variants](../development/release-process.md#build-variants)). Extra compile-time features: BIP119 CTV, Stratum V2 node demux, sigop counting, Quinn transport, and flags not in your platform artifact: require a **source build** with explicit `--features`.
-
+Stable GitHub Releases ship the **base** binary set per tag. Extra compile-time features—`rocksdb` (for Bitcoin Core LevelDB migration), `redb`, BIP119 `ctv`, `p2mr-delving`, Stratum V2 node demux, or Quinn transport—require a **source build** with explicit `--features`.
 
 ## Build from source
 
-For other architectures, experimental compile-time features, or development: [blvm on GitHub](https://github.com/BTCDecoded/blvm) and [Release process](../development/release-process.md).
+```bash
+# Default features (heed3)
+cargo build --release
 
-## Managed installs (not ready yet)
+# With Nix flake
+nix build github:BTCDecoded/blvm
+```
 
-> Umbrel App Store: coming soon. Use [btcdecoded.org/install](https://btcdecoded.org/install), Docker on GHCR, or build from source until managed marketplace listings ship.
+For other architectures or experimental compile-time features, see [blvm on GitHub](https://github.com/BTCDecoded/blvm) and [Release process](../development/release-process.md).
 
 ## Who is this for?
 
-- **Operators:** [Quick Start](../getting-started/quick-start.md) (regtest) → [First Node Setup](../getting-started/first-node.md) (config + [mainnet IBD](../getting-started/first-node.md#mainnet-initial-sync))
-- **Module developers:** [Building your first module](../getting-started/first-module.md)
+- **Operators (guided UI):** [Commons Node](commons-node.md)
+- **Operators (CLI):** [Quick Start](quick-start.md) (regtest) → [First Node Setup](first-node.md) (config + [mainnet IBD](first-node.md#mainnet-initial-sync))
+- **Module developers:** [Developer guide](developer-guide.md) → [Building your first module](first-module.md)
 - **Researchers:** [Introduction](../introduction.md#who-is-this-for)
 
 ## Next steps
 
-- [Quick Start](../getting-started/quick-start.md)
+- [Commons Node](commons-node.md)
+- [Quick Start](quick-start.md)
 - [Deployment posture](../security/deployment-posture.md) (before mainnet RPC)
 - [Node configuration](../node/configuration.md)
 - [Service manager](../node/operations.md#service-manager)

@@ -57,15 +57,14 @@ The container image runs `/usr/local/bin/blvm` as uid **61100** (gid 61100), wit
 mkdir -p /var/lib/blvm && chown 61100:61100 /var/lib/blvm
 docker run --rm --stop-timeout 240 -p 8333:8333 \
   -v /var/lib/blvm:/var/lib/blvm \
-  ghcr.io/btcdecoded/blvm \
-  --network mainnet --listen-addr 0.0.0.0:8333
+  ghcr.io/btcdecoded/blvm
 ```
 
-With no config and no `--network`, the image loads the local profile and starts regtest. RPC stays on loopback, so this example does not publish 8332. The install page uses this command. A tag built from the older Dockerfile still runs as user `blvm` with its data in `/app/data`.
+The image ships `/etc/blvm/blvm.toml` with the mainnet IBD settings and sets `BLVM_CONFIG` to that file. RPC stays on loopback, so this example does not publish 8332. The install page uses this command. A tag built from the older Dockerfile still runs as user `blvm` with its data in `/app/data`, and with no config it starts regtest.
 
-`BLVM_DATA_DIR` defaults to `/var/lib/blvm`. Set `BLVM_CONFIG` to a TOML file when you need one. The image healthcheck runs `blvm health` with those same arguments. That command reads `{datadir}/.cookie` when the config has no password or bearer token, then calls `getblockchaininfo`. A closed RPC port exits 1. The call stays success while `initialblockdownload` is true. The healthcheck `start-period` is 300 seconds and is not a measured store-open time.
+`BLVM_DATA_DIR` defaults to `/var/lib/blvm`. Set `BLVM_CONFIG` to a different TOML file when you need one. The image healthcheck runs `blvm health` with those same arguments. That command reads `{datadir}/.cookie` when the config has no password or bearer token, then calls `getblockchaininfo`. A closed RPC port exits 1. The call stays success while `initialblockdownload` is true. The healthcheck `start-period` is 300 seconds and is not a measured store-open time.
 
-The Linux `.deb`, `.rpm`, and Arch packages install `/usr/lib/systemd/system/blvm.service`, `/usr/lib/sysusers.d/blvm.conf`, and `/usr/share/doc/blvm/blvm.toml.example`. They do not enable the service. Copy the example to `/etc/blvm/blvm.toml`, then enable the unit. The release job links the published `blvm-node` crate in `Cargo.lock`. This tree's lock sends `READY=1` after the RPC port binds. `systemctl start` fails at the 61-second start timeout if that crate does not. The NixOS module is `services.blvm` and is off until `enable = true`.
+The Linux `.deb`, `.rpm`, and Arch packages install `/usr/lib/systemd/system/blvm.service`, `/usr/lib/sysusers.d/blvm.conf`, and `/usr/share/doc/blvm/blvm.toml.example`. They do not enable the service. On first install they create the `blvm` account, reload systemd, and copy the example to `/etc/blvm/blvm.toml` when that file is missing. Then run `sudo systemctl enable --now blvm`. The release job links the published `blvm-node` crate in `Cargo.lock`. This tree's lock sends `READY=1` after the RPC port binds. `systemctl start` fails at the 61-second start timeout if that crate does not. The NixOS module is `services.blvm` and is off until `enable = true`.
 
 | | Linux | macOS LaunchAgent | Windows sample |
 |---|---|---|---|
@@ -75,7 +74,7 @@ The Linux `.deb`, `.rpm`, and Arch packages install `/usr/lib/systemd/system/blv
 | Runtime | `/run/blvm` | — | — |
 | Account | user and group `blvm` | the user who loads the agent | the account that runs the sample |
 
-`ExecStart` is `/usr/bin/blvm --config /etc/blvm/blvm.toml --data-dir /var/lib/blvm`. The sample TOML sets `protocol_version = "mainnet"` and `rpc_addr = "127.0.0.1:8332"`. A file that omits `protocol_version` starts regtest.
+`ExecStart` is `/usr/bin/blvm --config /etc/blvm/blvm.toml --data-dir /var/lib/blvm`. The sample TOML sets `protocol_version = "mainnet"`, `rpc_addr = "127.0.0.1:8332"`, pruning, and `[ibd].mode = "parallel"`. A file that omits `protocol_version` starts regtest.
 
 The shipped samples are the systemd unit, the OpenRC script, the launchd plist, and `contrib/init/blvm-windows.xml` (WinSW). Copy `blvm.openrc` to `/etc/init.d/blvm` and `blvm.openrcconf` to `/etc/conf.d/blvm`. The plist is a LaunchAgent: copy it to `~/Library/LaunchAgents/org.blvm.blvm.plist` and replace the config and data-dir arguments. The checked-in arguments use `/Library/Application Support/BLVM`. Load it with `launchctl load`. WinSW stop sends Ctrl+C, which sets the same shutdown watch as `SIGTERM`. `sc.exe create` does not: the binary has no service control handler. The Windows release omits `libc`, so it does not take the datadir lock. Run one Windows process against a datadir. The sample start mode is Manual. It is not an installer.
 

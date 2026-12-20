@@ -24,6 +24,25 @@ Optional node features (Lightning, merge mining, privacy relays, and similar) ru
 
 Modules talk to the node over the [Module IPC protocol](../architecture/module-ipc-protocol.md): length-delimited bincode on a Unix socket. That page is the wire format.
 
+```mermaid
+flowchart LR
+    subgraph NODE["blvm-node process (consensus + chainstate)"]
+        CONS["blvm-consensus<br/>(isolated; never writable by modules)"]
+        API["NodeAPI + Permission Checker<br/>(declared capabilities in module.toml)"]
+        EVT["EventBus<br/>(BlockConnected, TxAccepted, ...)"]
+        SOCK["Unix Domain Socket<br/>(length-delimited bincode IPC)"]
+        CONS --> API
+        API <--> SOCK
+        EVT --> SOCK
+    end
+    subgraph MOD["Module process (separate OS process / sandbox)"]
+        SDK["blvm-sdk ModuleClient<br/>(timers, event handlers, CLI, RPC)"]
+        MSTATE["Module-private data dir<br/>(&lt;modules.data_dir&gt;/&lt;name&gt;/)"]
+        SDK <--> MSTATE
+    end
+    SOCK <-->|"IPC frames"| SDK
+```
+
 ## Module Structure
 
 ### Directory Layout

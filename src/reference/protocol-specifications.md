@@ -34,5 +34,9 @@ Bitcoin Improvement Proposals (BIPs) implemented in BLVM. Consensus-critical beh
 
 ## Experimental Features
 
-[UTXO commitments](../node/utxo-commitments.md), [Dandelion++](../node/privacy-relay.md), and sigop counting are in the shared release set on every platform. BIP119 CTV, the [Stratum V2 node demux](../node/mining-stratum-v2.md), and Quinn need an explicit feature. The matrix is on [Release process: Build variants](../development/release-process.md#build-variants).
+[UTXO commitments](../node/utxo-commitments.md), [Dandelion++](../node/privacy-relay.md), and sigop counting are in the shared release set on every platform. BIP119 CTV, the [Stratum V2 node demux](../node/mining-stratum-v2.md), `p2mr-delving`, and Quinn need an explicit compile-time feature.
+
+- **Post-quantum proposals (opt-in, off by default):** **BIP 360 P2MR** (`OP_2 PUSH_32`, Bech32m `bc1z`/`tb1z`/`bcrt1z`), **Hashcover SHRINCS** (`OP_CHECKSHRINCS*`), **`shrincsnet`** custom signet, **Hashstone** (P-521 Schnorr tapscript), and **PANIC** (`CHECKSIGMUX`). See [Experimental post-quantum proposals](../consensus/post-quantum.md).
+
+The full feature matrix is on [Release process: Build variants](../development/release-process.md#build-variants).
 

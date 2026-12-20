@@ -2,9 +2,9 @@
 
 Config-file walkthrough: create `~/.config/blvm/blvm.toml`, validate it, start the node, and confirm RPC. For a five-minute regtest tutorial, use [Quick Start](quick-start.md) instead.
 
-The operator binary is `blvm`, the file named in the release `SHA256SUMS`. A local `cargo build` is not that file. It does not hold keys. Wallet RPCs are absent. `getdescriptorinfo` and `analyzepsbt` are the miniscript override. Signing stays out.
+The operator binary is `blvm`, the file named in the release checksums and attestation bundle. A local `cargo build` is not that file. It does not hold keys. Wallet RPCs are absent. `getdescriptorinfo` and `analyzepsbt` are the miniscript override. Signing stays out.
 
-`blvm` is the mainnet node. `v0.3.0-beta.1` through `v0.3.0-beta.6` are annotated and unsigned. Later project tags are signed, and the release carries `SHA256SUMS.asc`. Release status is the [project status page](https://github.com/BTCDecoded/.github/blob/main/SYSTEM_STATUS.md).
+`blvm` is the mainnet node. Check [btcdecoded.org/install](https://btcdecoded.org/install) for the current release tag, checksums, and attestation bundle, and [project status](https://github.com/BTCDecoded/.github/blob/main/SYSTEM_STATUS.md) for current release and gate status. For a guided browser install instead of hand-editing TOML, see [Commons Node](commons-node.md).
 
 ---
 
@@ -144,7 +144,7 @@ The release carries a mainnet AssumeUTXO snapshot. The node checks that commitme
 
 ## Mainnet initial sync {#mainnet-initial-sync}
 
-After [Installation](installation.md). **Do not** start first mainnet sync with bare `blvm --network mainnet`: use the release **IBD example config** (pruning, `[ibd].mode = "parallel"`, and the three baseline modules pinned). Source: [blvm-mainnet-ibd.toml.example](https://github.com/BTCDecoded/blvm/blob/main/blvm-mainnet-ibd.toml.example).
+After [Installation](installation.md). **Do not** start first mainnet sync with bare `blvm --network mainnet`: use the release **IBD example config** (pruning, `[ibd].mode = "parallel"`, and the three baseline modules pinned). Source: [blvm-mainnet-ibd.toml.example](https://github.com/BTCDecoded/blvm/blob/main/blvm-mainnet-ibd.toml.example). Linux packages install that IBD config as `/etc/blvm/blvm.toml` on first install.
 
 **From a release directory** (contains `blvm`, `scripts/`, and the example TOML):
 
@@ -175,9 +175,9 @@ blvm --network mainnet \
  sync
 ```
 
-**Resume:** reuse the same `--data-dir`; never delete the active backend dir (`heed3/`, `rocksdb/`, …) mid-IBD.
+**Resume:** reuse the same `--data-dir`; never delete `heed3/`, `blk*.dat`, `rev*.dat`, or `ibd_engine/` mid-IBD. Crash recovery resumes automatically from the latest dual-slot commit seal (`.commit_a` / `.commit_b`).
 
-**Tune when needed:** `BLVM_IBD_PEERS`, `BLVM_IBD_MODE`, `BLVM_IBD_WAN_SINGLE_PEER=1`. See [Node configuration: IBD](../node/configuration.md#ibd-configuration), [IBD UTXO engine](../node/ibd-engine.md), [Troubleshooting: Mainnet IBD](../appendices/troubleshooting.md#mainnet-ibd).
+**Tune when needed:** `BLVM_IBD_PEERS`, `BLVM_IBD_RAM_INDEX`, `BLVM_IBD_SCHEDULER`, `BLVM_IBD_RSS_BUDGET_MB`. See [Node configuration: IBD](../node/configuration.md#ibd-configuration), [IBD UTXO engine](../node/ibd-engine.md), [Troubleshooting: Mainnet IBD](../appendices/troubleshooting.md#mainnet-ibd).
 
 ---
 

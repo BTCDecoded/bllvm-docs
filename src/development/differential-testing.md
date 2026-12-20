@@ -29,6 +29,8 @@ The **full-chain program** (Phase 1 + Phase 2) is the mainnet consensus differen
 
 **Full-chain status:** An operator Phase 1 (`sort_merge_test` step 6) and Phase 2 (`block_kernel_diff`) run completed through the Extra block-cache tip (~912722 / 912723). That clears the beta **Full chain** gate on [Why BLVM?](https://btcdecoded.org/whyblvm/). It is not a signed attestation of every later mainnet tip, and it is not CI-gated to live tip. The runs remain complementary to spec-lock. The self-hosted differential CI workflow may be paused.
 
+![Mainnet differential coverage by height](../images/charts/differential-coverage.svg)
+
 Operator detail: [full-chain differential testing](https://github.com/BTCDecoded/blvm-bench/blob/main/docs/FULL_CHAIN_DIFFERENTIAL.md), [differential testing README](https://github.com/BTCDecoded/blvm-bench/blob/main/README_DIFFERENTIAL_TESTING.md).
 
 ## Integration tests
