@@ -282,8 +282,8 @@ Eclipse attack prevention:
 
 Storage layer security:
 
-- **`auto` / heed3**: Default path in typical builds (mmap UTXO reads + rkyv + flat `blk`/`rev` files with CRC32 audit); **`rocksdb`**: explicit choice or fallback (Core LevelDB migration; see storage docs)
-- **redb / rocksdb**: Opt-in alternative backends (not in release builds) with different trust and build surfaces; **redb** is pure Rust when RocksDB is not used (`sled` was removed from `blvm-storage-fence`)
+- **`auto` / heed3**: Default path in typical builds (mmap UTXO reads + rkyv + flat `blk`/`rev` files with CRC32 audit); **`rocksdb`**: compiled into default builds for Core LevelDB migration, and still second in `auto` (see storage docs)
+- **redb**: Opt-in alternative backend with a different trust and build surface; **redb** is pure Rust. **rocksdb** is in the default feature set and in Linux x86_64 and Windows base release builds. aarch64 and musl release builds leave it off. `sled` was removed from `blvm-storage-fence`
 - **Database Abstraction**: Allows switching backends explicitly
 - **Storage Bounds**: Storage bounds checking
 

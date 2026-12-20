@@ -8,6 +8,8 @@ Key terms and concepts used throughout the BLVM documentation.
 
 **Orange Paper** - Normative mathematical specification of Bitcoin consensus (the reference IR for BLVM). Canonical edition: [thebitcoincommons.org/orange-paper.html](https://thebitcoincommons.org/orange-paper.html) (overview hub); auditable rule register: [spec.html](https://thebitcoincommons.org/spec.html). This book: [Orange Paper](orange-paper.md). See [compiler-like architecture](#compiler-like-architecture).
 
+**Specification tiers** - Observable classes on the Orange Paper rules: T1 mainnet consensus, T2 alternative-network consensus, T3a P2P wire interoperability, T3b relay and mempool policy, T4 inactive proposals and optional extensions, T5 derived theorems and scaffolding. Defined in [blvm-spec TIERS.md](https://github.com/BTCDecoded/blvm-spec/blob/main/TIERS.md) and published at [thebitcoincommons.org/tiers.html](https://thebitcoincommons.org/tiers.html). Not the governance action tiers. See [Orange Paper: Specification tiers](orange-paper.md#specification-tiers).
+
 **Optimization Passes** - Runtime optimizations in [blvm-consensus](../consensus/overview.md) (constant folding, SIMD, etc.). See [Optimization passes](../consensus/overview.md#optimization-passes).
 
 **blvm-primitives** - Shared foundation crate: Bitcoin types, serialization, crypto, opcodes, constants. Used by blvm-consensus and blvm-protocol; consensus re-exports for API compatibility. See [API Index](api-index.md#foundation-blvm-primitives).
@@ -57,7 +59,7 @@ The [Orange Paper](orange-paper.md) is the spec (IR); [blvm-consensus](../consen
 
 ## Storage & Networking
 
-**Storage Backends** - Database backends for blockchain data. **`database_backend = auto`** selects by build features (heed3 when enabled, then RocksDB, Redb, Sled). See [Storage Backends](../node/storage-backends.md) and [Configuration Reference](configuration-reference.md).
+**Storage Backends** - Database backends for blockchain data. **`database_backend = auto`** selects by build features (heed3 when enabled, then RocksDB, then redb). `sled` is a retired empty feature and does not open a store. See [Storage Backends](../node/storage-backends.md) and [Configuration Reference](configuration-reference.md).
 
 **Pruning** - Storage optimization that removes old block data while keeping the UTXO set. Configurable to keep last N blocks.
 
@@ -73,7 +75,7 @@ The [Orange Paper](orange-paper.md) is the spec (IR); [blvm-consensus](../consen
 
 **ckpool** - Solo mining pool software that talks to the node over JSON-RPC (HTTP Basic). See [Mining Integration](../node/mining.md#ckpool-solo-bitaxe-stratum-v1).
 
-**Core drop-in** - Import a synced Bitcoin Core datadir into BLVM’s native store at `<datadir>/blvm/` (requires `rocksdb` build). Stop Core before migrate. See [Storage Backends: Bitcoin Core drop-in](../node/storage-backends.md#bitcoin-core-drop-in-migrate-on-start).
+**Core drop-in** - Import a synced Bitcoin Core datadir into BLVM’s native store at `<datadir>/blvm/` (requires a build with `rocksdb`, which is a default feature). Stop Core before migrate. See [Storage Backends: Bitcoin Core drop-in](../node/storage-backends.md#bitcoin-core-drop-in-migrate-on-start).
 
 **Consensus Rules** - Mathematical rules that all Bitcoin nodes must follow to maintain network consensus. Defined in the [Orange Paper](orange-paper.md) and implemented in [blvm-consensus](../consensus/overview.md).
 

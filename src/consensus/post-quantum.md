@@ -2,7 +2,7 @@
 
 > **Status: Experimental, opt-in, off by default.** None of the rules on this page are active on Bitcoin mainnet or enabled by default in `blvm`. Mainnet activation requires both an explicit activation height and `allow_mainnet_experimental = true`. `profile = "minimal-hardened"` rejects experimental consensus activations.
 
-BLVM implements an experimental post-quantum (PQ) consensus testbed aligned with **Orange Paper §11.6** (`blvm-spec/PROTOCOL.md`) for testing BIP 360 Pay-to-Merkle-Root (P2MR) and hash-based / hybrid signature schemes on regtest and the `shrincsnet` custom signet.
+BLVM implements an experimental post-quantum (PQ) consensus testbed aligned with **Orange Paper §11.6** (`blvm-spec/PROTOCOL.md`) for testing BIP 360 Pay-to-Merkle-Root (P2MR) and hash-based / hybrid signature schemes on regtest and the `shrincsnet` custom signet. Those rules are inactive on Bitcoin mainnet. The specification-tier table in [TIERS.md](https://github.com/BTCDecoded/blvm-spec/blob/main/TIERS.md) was published before §11.6 and does not yet list that section. See [Orange Paper: Specification tiers](../reference/orange-paper.md#specification-tiers).
 
 ## Witness and tapleaf dispatch
 

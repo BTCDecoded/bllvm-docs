@@ -1,43 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 484" role="img" width="760" height="484">
 <title>Spec-lock attributes by area</title>
-<desc>Production spec_locked attributes in blvm-consensus, counted from the source Unit: attributes. Production attributes by area. These bars sum to 160.</desc>
+<desc>Production spec_locked attributes in blvm-consensus, counted from the source Unit: attributes. Production attributes by area. These bars sum to 173.</desc>
 <rect width="100%" height="100%" fill="#161923"/>
 <text x="24" y="32" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="18" font-weight="650">Spec-lock attributes by area</text>
 <text x="24" y="74" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13">Block</text>
-<rect x="96" y="62" width="266.4" height="14" fill="#7eb6e8"/>
-<text x="736" y="74" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">18</text>
+<rect x="96" y="62" width="592.0" height="14" fill="#7eb6e8"/>
+<text x="736" y="74" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">38</text>
 <text x="24" y="106" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13">Tx</text>
-<rect x="96" y="94" width="266.4" height="14" fill="#7eb6e8"/>
-<text x="736" y="106" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">18</text>
+<rect x="96" y="94" width="249.3" height="14" fill="#7eb6e8"/>
+<text x="736" y="106" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">16</text>
 <text x="24" y="138" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13">Script</text>
-<rect x="96" y="126" width="592.0" height="14" fill="#7eb6e8"/>
-<text x="736" y="138" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">40</text>
+<rect x="96" y="126" width="405.1" height="14" fill="#7eb6e8"/>
+<text x="736" y="138" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">26</text>
 <text x="24" y="170" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13">PoW</text>
-<rect x="96" y="158" width="148.0" height="14" fill="#7eb6e8"/>
-<text x="736" y="170" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">10</text>
+<rect x="96" y="158" width="93.5" height="14" fill="#7eb6e8"/>
+<text x="736" y="170" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">6</text>
 <text x="24" y="202" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13">Segwit</text>
-<rect x="96" y="190" width="118.4" height="14" fill="#7eb6e8"/>
+<rect x="96" y="190" width="124.6" height="14" fill="#7eb6e8"/>
 <text x="736" y="202" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">8</text>
 <text x="24" y="234" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13">Witness</text>
-<rect x="96" y="222" width="118.4" height="14" fill="#7eb6e8"/>
+<rect x="96" y="222" width="124.6" height="14" fill="#7eb6e8"/>
 <text x="736" y="234" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">8</text>
 <text x="24" y="266" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13">Taproot</text>
-<rect x="96" y="254" width="192.4" height="14" fill="#7eb6e8"/>
-<text x="736" y="266" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">13</text>
+<rect x="96" y="254" width="482.9" height="14" fill="#7eb6e8"/>
+<text x="736" y="266" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">31</text>
 <text x="24" y="298" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13">Mempool</text>
-<rect x="96" y="286" width="29.6" height="14" fill="#7eb6e8"/>
+<rect x="96" y="286" width="31.2" height="14" fill="#7eb6e8"/>
 <text x="736" y="298" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">2</text>
 <text x="24" y="330" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13">Econ</text>
-<rect x="96" y="318" width="74.0" height="14" fill="#7eb6e8"/>
+<rect x="96" y="318" width="77.9" height="14" fill="#7eb6e8"/>
 <text x="736" y="330" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">5</text>
 <text x="24" y="362" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13">Reorg</text>
-<rect x="96" y="350" width="177.6" height="14" fill="#7eb6e8"/>
-<text x="736" y="362" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">12</text>
+<rect x="96" y="350" width="93.5" height="14" fill="#7eb6e8"/>
+<text x="736" y="362" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">6</text>
 <text x="24" y="394" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13">Locktime</text>
-<rect x="96" y="382" width="148.0" height="14" fill="#7eb6e8"/>
+<rect x="96" y="382" width="155.8" height="14" fill="#7eb6e8"/>
 <text x="736" y="394" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">10</text>
 <text x="24" y="426" fill="#bcbdd0" font-family="system-ui,sans-serif" font-size="13">Root</text>
-<rect x="96" y="414" width="236.8" height="14" fill="#7eb6e8"/>
-<text x="736" y="426" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">16</text>
-<text x="24" y="468" fill="#8e90a8" font-family="system-ui,sans-serif" font-size="12">Production attributes by area. These bars sum to 160.</text>
+<rect x="96" y="414" width="264.8" height="14" fill="#7eb6e8"/>
+<text x="736" y="426" fill="#bcbdd0" text-anchor="end" font-family="system-ui,sans-serif" font-size="13">17</text>
+<text x="24" y="468" fill="#8e90a8" font-family="system-ui,sans-serif" font-size="12">Production attributes by area. These bars sum to 173.</text>
 </svg>

@@ -1,6 +1,6 @@
 # Keyholder Procedures
 
-Cryptographic keyholders (maintainers) sign governance decisions. Procedures below apply to keyholders.
+Cryptographic keyholders (maintainers) sign governance decisions. Procedures below apply to keyholders. The written schedule is published. Enforcement is off, and the keys are test keys. See [Governance Overview](overview.md).
 
 ## Maintainer Responsibilities
 

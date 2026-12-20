@@ -92,11 +92,11 @@ Stable **GitHub Releases** ship one **base** binary set per tag (see [Release ar
 
 | Platform | Build command (summary) | Feature set |
 |----------|-------------------------|-------------|
-| **Linux x86_64** | `cargo build --release` | `blvm` **default** features (see `blvm/Cargo.toml`; `rocksdb` optional, not in defaults) |
-| **Linux aarch64** | Cross-build via `scripts/ci-build-aarch64.sh` | Same as Linux x86_64 (`BLVM_LINUX_RELEASE_FEATURES` in `scripts/ci-portable-cross-features.sh`) |
-| **Windows x86_64** | Cross-build, `--no-default-features` | Linux defaults minus Unix-only `libc` (`BLVM_PORTABLE_CROSS_FEATURES`) |
+| **Linux x86_64** | `cargo build --release --features production` | `blvm` **default** features (see `blvm/Cargo.toml`). Defaults include `rocksdb` and do not include `governance` |
+| **Linux aarch64** | Cross-build via `scripts/ci-build-aarch64.sh` | Portable cross set (`BLVM_LINUX_RELEASE_FEATURES` in `scripts/ci-portable-cross-features.sh`): `governance` on, `rocksdb` off |
+| **Windows x86_64** | Cross-build, `cargo build --features production` | Same defaults as Linux x86_64, including `rocksdb`. `governance` stays off |
 
-Core P2P, RPC, storage, modules, **iroh**, **dandelion**, **sigop**, **governance**, **REST `/api/v1/*`**, and **storage/index zstd compression** are in the shared release feature set on all platforms. **`bip70-http` is not.** Payment RPC lives in the `blvm-payment` module. Runtime compression stays **off** until configured (`[storage.compression]` or `storage.indexing.enable_compression`). **heed3** is the only storage engine in the release feature set; **RocksDB** and **redb** are opt-in (`--features rocksdb`, `--features redb`). Other extras (`ctv`, `p2mr-delving`, Stratum V2, …) require explicit `--features` or a source build.
+Linux x86_64 and Windows base builds keep **iroh**, **dandelion**, **sigop**, **REST `/api/v1/*`**, **storage/index zstd compression**, and **rocksdb**. They do not enable **`governance`**. aarch64 and musl base builds enable **`governance`** and leave **`rocksdb`** off. **`bip70-http` is not** in any of those sets. Payment RPC lives in the `blvm-payment` module. Runtime compression stays **off** until configured (`[storage.compression]` or `storage.indexing.enable_compression`). **heed3** is the store `auto` selects whenever it is compiled in. **redb** stays opt-in (`--features redb`). Other extras (`ctv`, `p2mr-delving`, Stratum V2, …) require explicit `--features` or a source build.
 
 #### Static `musl` and Nix flake builds
 

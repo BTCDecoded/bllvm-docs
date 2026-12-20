@@ -106,7 +106,7 @@ flowchart TD
 blvm start --network mainnet --data-dir ~/.bitcoin
 ```
 
-On first start a binary built with **`--features rocksdb`** detects the Core layout, migrates once into **`<datadir>/blvm/`**, then opens the BLVM store. That feature is not in the default build or the release binaries; without it there is no `migrate` command and no reader for Core **`blocks/`**. With heed3 and rocksdb both compiled, the BLVM store is still heed3. Block files stay in Core **`blocks/`**, and BLVM reads them there. The migration converts the UTXO set and indexes under **`blvm/`**.
+On first start a binary built with **`rocksdb`** detects the Core layout, migrates once into **`<datadir>/blvm/`**, then opens the BLVM store. That feature is in the default build and in the Linux x86_64 and Windows base release binaries. aarch64, musl, `minimal`, and the Nix package leave it off; without it there is no `migrate` command and no reader for Core **`blocks/`**. With heed3 and rocksdb both compiled, the BLVM store is still heed3. Block files stay in Core **`blocks/`**, and BLVM reads them there. The migration converts the UTXO set and indexes under **`blvm/`**.
 
 ```bash
 # Optional: explicit migrate with verify, then start the BLVM store
@@ -145,7 +145,7 @@ After a successful migrate you may delete Core **`chainstate/`** if you will not
 | `BLVM_REUSE_CORE_BLOCK_FILES=0` | Same as `reuse_core_block_files = false` |
 | `BLVM_CORE_MIGRATE_BLOCK_WORKERS` / `BLVM_CORE_MIGRATE_BLOCK_BATCH` | Parallel block read tuning |
 
-Requires the **`rocksdb`** Cargo feature. It is not in the `blvm` default features or any release binary, so build from source with `--features rocksdb` ([Release process: Build variants](../development/release-process.md#build-variants)). Config and ENV details: [Bitcoin Core drop-in](configuration.md#bitcoin-core-drop-in), [Storage Backends](storage-backends.md#bitcoin-core-drop-in-migrate-on-start).
+Requires the **`rocksdb`** Cargo feature. It is in the `blvm` default features and in the Linux x86_64 and Windows base release binaries. aarch64, musl, `minimal`, and the Nix package need a source build with `--features rocksdb` ([Release process: Build variants](../development/release-process.md#build-variants)). Config and ENV details: [Bitcoin Core drop-in](configuration.md#bitcoin-core-drop-in), [Storage Backends](storage-backends.md#bitcoin-core-drop-in-migrate-on-start).
 
 **Verify:** `--verify` on `blvm migrate core`; regtest test `core_drop_in` (fixture: `blvm-node/scripts/gen-core-regtest-fixture.sh`); mainnet smoke: `blvm-node/scripts/core-drop-in-mainnet-smoke.sh`.
 

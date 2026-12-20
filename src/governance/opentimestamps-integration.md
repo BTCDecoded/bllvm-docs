@@ -2,7 +2,7 @@
 
 ## Overview
 
-Bitcoin Commons uses OpenTimestamps (OTS) to anchor governance registries to the Bitcoin blockchain, providing cryptographic proof that governance state existed at specific points in time. This creates immutable historical records that cannot be retroactively modified.
+Bitcoin Commons designs OpenTimestamps (OTS) to anchor governance registries to the Bitcoin blockchain. The written schedule is published. Enforcement is off, and the keys are test keys. See [Governance Overview](overview.md).
 
 ## Purpose
 

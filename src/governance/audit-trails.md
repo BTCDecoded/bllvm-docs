@@ -1,6 +1,6 @@
 # Audit Trails
 
-Bitcoin Commons maintains immutable audit trails of all governance decisions using cryptographic hash chains and Bitcoin blockchain anchoring.
+Bitcoin Commons designs audit trails of governance decisions using cryptographic hash chains and Bitcoin blockchain anchoring. The written schedule is published. Enforcement is off, and the keys are test keys. See [Governance Overview](overview.md).
 
 ## Audit Log System
 
