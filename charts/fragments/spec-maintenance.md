@@ -1,7 +1,6 @@
 ```mermaid
 flowchart LR
-  C[Code change] --> D["Drift detection: CI/CD runs AI extraction"]
-  D --> A[Alert generated]
-  A --> U["Update spec: Orange Paper updated"]
-  U --> R["Re-verify: formal verification runs"]
+  C[Code change] --> D["cargo spec-lock check-drift"]
+  D --> V["cargo spec-lock verify"]
+  V --> G[Merge gate]
 ```

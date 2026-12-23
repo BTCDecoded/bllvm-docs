@@ -212,7 +212,7 @@ Address and value indexes are [`[storage.indexing]`](../reference/configuration-
 
 ## Module Configuration
 
-There is no hardcoded default module list. Copy pins from `blvm.toml.example`, or leave the pin map empty to load modules already on disk under `modules_dir`. A pin is a key under `[modules]`. A module that needs spawn overrides puts `version` in `[modules.<name>]`. Resource limits are `[module_resource_limits]`, not `[modules.resource_limits]`. The keys are [RPC, ban list, governance, modules](../reference/configuration-reference.md#rpc-ban-list-governance-modules). Bootstrap is the [Module System](../architecture/module-system.md). ZMQ topic endpoints are the [ZMQ module](../modules/zmq.md).
+A config file that omits `[modules]` enables `blvm-miniscript`, `blvm-zmq`, and `blvm-index`, each at `0.1.*`. A pin is a key under `[modules]` and is added to that set. `enabled_modules` replaces the baseline when the key is present. An empty list loads only modules already on disk under `modules_dir`. A module that needs spawn overrides puts `version` in `[modules.<name>]`. An unsigned module loads only when `allow_unsigned_modules` is true. Resource limits are `[module_resource_limits]`, not `[modules.resource_limits]`. The keys are [RPC, ban list, governance, modules](../reference/configuration-reference.md#rpc-ban-list-governance-modules). Shipped defaults are [Defaults this binary ships](../reference/configuration-reference.md#defaults-this-binary-ships). Bootstrap is the [Module System](../architecture/module-system.md). ZMQ topic endpoints are the [ZMQ module](../modules/zmq.md).
 
 ## See Also
 

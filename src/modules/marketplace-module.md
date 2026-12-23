@@ -35,7 +35,7 @@ Legacy registry URL placement (still supported when `[modules].registry_url` is 
 registry_url = "https://example.com/modules.json"
 ```
 
-Prefer **`[modules].registry_url`** for bootstrap: see [Configuration reference](../reference/configuration-reference.md#modulesregistry_url).
+Prefer **`[modules].registry_url`** for bootstrap: see [Configuration reference](../reference/configuration-reference.md#rpc-ban-list-governance-modules).
 
 ## `loadmodule` and marketplace auto-fetch
 

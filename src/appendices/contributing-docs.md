@@ -122,10 +122,13 @@ Before submitting changes:
 
 4. Review changes at `http://localhost:3000`
 
-5. Check for broken links:
+5. Check relative links, then compile Rust samples:
  ```bash
+ python3 scripts/check-book-links.py
  mdbook test
  ```
+
+ `mdbook test` compiles the Rust samples. It does not check markdown links. CI runs `scripts/check-book-links.py` through `scripts/verify-book-inputs.sh`.
 
 ### `modules/blvm` submodule
 
