@@ -15,7 +15,7 @@ Use the same **host:port** you configure as **`--rpc-addr`** / **`BLVM_RPC_ADDR`
 
 ## Authentication
 
-Configure RPC authentication with **`[rpc_auth]`**. Two common patterns:
+Default `[rpc_auth].required` is true. A request without credentials gets HTTP **401**. Configure RPC authentication with **`[rpc_auth]`**. Two common patterns:
 
 **Bearer tokens** (wallets, automation):
 
@@ -113,11 +113,14 @@ Source: [QUIC RPC](https://github.com/BTCDecoded/blvm-node/blob/main/docs/QUIC_R
 
 ## Example Requests
 
+Default RPC requires credentials. With no RPC password, the process writes `{datadir}/.cookie`. A configured bearer token uses `Authorization: Bearer <token>` instead of `--user`.
+
 ### Get Blockchain Info
 
 ```bash
 # Mainnet example. Other ports: Protocol variants.
-curl -X POST http://localhost:8332 \
+curl -s --user "$(cat /path/to/datadir/.cookie)" \
+ -X POST http://localhost:8332 \
  -H "Content-Type: application/json" \
  -d '{
  "jsonrpc": "2.0",
@@ -131,7 +134,8 @@ curl -X POST http://localhost:8332 \
 
 ```bash
 # Mainnet example. Other ports: Protocol variants.
-curl -X POST http://localhost:8332 \
+curl -s --user "$(cat /path/to/datadir/.cookie)" \
+ -X POST http://localhost:8332 \
  -H "Content-Type: application/json" \
  -d '{
  "jsonrpc": "2.0",
@@ -145,7 +149,8 @@ curl -X POST http://localhost:8332 \
 
 ```bash
 # Mainnet example. Other ports: Protocol variants.
-curl -X POST http://localhost:8332 \
+curl -s --user "$(cat /path/to/datadir/.cookie)" \
+ -X POST http://localhost:8332 \
  -H "Content-Type: application/json" \
  -d '{
  "jsonrpc": "2.0",
@@ -201,12 +206,12 @@ Parameters, in order: the hex, `maxfeerate` (BTC per kvB), `maxburnamount` (BTC)
 
 ```bash
 # Testnet example. Other ports: Protocol variants.
-curl -X POST http://127.0.0.1:18332 \
+# sendrawtransaction is admin. Cookie auth is admin. A token in `tokens` alone is read-only.
+curl -s --user "$(cat /path/to/datadir/.cookie)" \
+ -X POST http://127.0.0.1:18332 \
  -H "Content-Type: application/json" \
  -d '{"jsonrpc":"2.0","method":"sendrawtransaction","params":["<hex>"],"id":1}'
 ```
-
-Requires valid auth when `[rpc_auth].required = true`.
 
 ## Bitcoin Core RPC parity (selected)
 
@@ -241,6 +246,7 @@ BLVM targets **common Bitcoin Core JSON-RPC** shapes for interoperability (ckpoo
 | Method | Description |
 |--------|-------------|
 | `getblockchaininfo` | Chain, height, IBD flag, best block |
+| `getdeploymentinfo` | Tip hash, height, and the `deployments` object for that height |
 | `getblock` | Block by hash (verbosity levels) |
 | `getblockhash` | Hash at height |
 | `getblockheader` | Header by hash |
@@ -280,7 +286,9 @@ BLVM targets **common Bitcoin Core JSON-RPC** shapes for interoperability (ckpoo
 |--------|-------------|
 | `getmempoolinfo` | Size, fee floor, and the OP_RETURN script limit when the mempool is loaded |
 | `getrawmempool` | Txids or verbose entries |
-| `savemempool` | Write `{datadir}/mempool.dat` |
+| `savemempool` | Write `{datadir}/mempool.dat` (**admin**) |
+| `importmempool` | Load a mempool dump. Optional path; else the configured persistence path; else `data/mempool.dat`. Returns null (**admin**) |
+| `submitpackage` | Submit an array of raw transaction hex strings. Parents come before children. Empty package is invalid (**admin**) |
 | `getmempoolancestors` / `getmempooldescendants` | Dependency graph |
 | `getmempoolentry` | Single mempool entry |
 
@@ -313,7 +321,7 @@ BLVM targets **common Bitcoin Core JSON-RPC** shapes for interoperability (ckpoo
 
 `estimatesmartfee` takes positional `conf_target` (default `6`, 1 to 1008), `estimate_mode` (`unset`, `economical`, or `conservative`; default and `unset` are conservative), `fee_rate_estimator` (`none`, `history`, `mempool`, or a module-registered estimator name), and `verbosity` (`0` to `2`). `feerate` is BTC per kvB. Verbosity 1 adds `source`, `mempool_healthy`, `requested_estimator`, `active_estimator`, and `degraded`; verbosity 2 adds the tip, the table age, and the mempool health ratio. When no rate is available, the reply carries `errors` and, at verbosity 1 or 2, a `reason` (`warming_up`, `mempool_unhealthy`, `empty_mempool`, `disabled`, or `external_stale`). Out-of-range parameters are `invalid_params` errors.
 
-The estimator is configured under [`[fees]`](../reference/configuration-reference.md#fees). Modules such as [blvm-fees](../modules/fees.md) register named estimators that `listfeeestimators` reports. Full reply shapes: [blvm-node RPC reference](https://github.com/BTCDecoded/blvm-node/blob/main/docs/RPC_REFERENCE.md#estimatesmartfee).
+The estimator is configured under [`[fees]`](../reference/configuration-reference.md#fees). Modules such as [blvm-fees](../modules/fees.md) register named estimators that `listfeeestimators` reports. Reply fields for this method are also listed in the [blvm-node RPC notes](https://github.com/BTCDecoded/blvm-node/blob/main/docs/RPC_REFERENCE.md#estimatesmartfee). That file is not the complete method catalog. The catalog is `CORE_RPC_METHODS`.
 
 ### Module Methods
 
@@ -321,6 +329,7 @@ The estimator is configured under [`[fees]`](../reference/configuration-referenc
 |--------|-------------|
 | `loadmodule` / `unloadmodule` / `reloadmodule` | Lifecycle (**admin**) |
 | `listmodules` | Loaded modules |
+| `getmoduleaudit` | Recent module API audit entries. Optional limit, default 100, cap 1000. Empty list when no module hub is running |
 | `getmoduleclispecs` / `runmodulecli` | Module CLI via RPC (**admin**) |
 
 Dynamic module RPC (mesh, miniscript overrides, …) registers at load time. See module pages and [JSON-RPC error reference](../reference/rpc-errors.md#module-not-loaded).

@@ -90,7 +90,7 @@ The implementation is validated against the [Orange Paper](../reference/orange-p
 
 {{#include ../../charts/fragments/spec-maintenance.md}}
 
-The figure is the previous workflow, including the drift-detection label “CI/CD runs AI extraction.” The commands the verification chapter documents are `cargo spec-lock check-drift`, then `cargo spec-lock verify`.
+Consensus and protocol CI run `cargo spec-lock check-drift`, then `cargo spec-lock verify`. Node CI runs `verify` only. See [Formal Verification](formal-verification.md).
 
 ## BIP implementation
 

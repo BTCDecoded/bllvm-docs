@@ -17,6 +17,45 @@ There is no `[payment]` table on `NodeConfig`. `blvm-payment` reads its own modu
 | Timeouts, relay, DoS | [Network, RPC, and limits](#network-rpc-and-limits) |
 | Auth, modules, ban sharing | [RPC, ban list, governance, modules](#rpc-ban-list-governance-modules) |
 | Timer service | [`[timers]`](#timers) |
+| What a fresh binary enables | [Defaults this binary ships](#defaults-this-binary-ships) |
+
+## Defaults this binary ships
+
+A config file that omits `[modules]` enables `blvm-miniscript`, `blvm-zmq`, and `blvm-index`, each at `0.1.*`. A start with no config file loads the `local` profile: modules off, and no assume-valid seed. The mainnet IBD example is a file, so it still seeds height 912683. `blvm-payment` is not in the default set. Payment, vault, pool, and congestion methods return method-not-found until that module is loaded.
+
+`blvm-index` is script history. The node binds Electrum and Esplora. An unset `[services]` `listen` does not open a port.
+
+ZMQ's module manifest sets one loopback PUB socket, `endpoint = "tcp://127.0.0.1:28332"`, when the module loads. The node does not write that key. `hashblock`, `hashtx`, `rawblock`, `rawtx`, and `sequence` are subscribe topics on that socket. A topic key binds that topic on its own address.
+
+The `sequence` body is 33 bytes: `0x01` for a mempool entry and `0x02` for a removal. It is not Bitcoin Core's `C`/`D`/`R`/`A` frame. The socket is not authenticated.
+
+- The release default storage feature is heed3.
+- A second process cannot open the same data directory. Startup rejects a store that fails the block check.
+- Compact filters stay off unless configured.
+- A named config file that is missing is refused.
+- Stratum flags are refused when the binary was built without the stratum feature.
+- `blvm-fibre` is not in the module registry until its `module.toml` has a `[downloads]` table.
+- The release binary compiles CUDA kernels and does not link `libcudart`.
+
+REST is compiled into the default binary. It does not listen until `rest_api.enabled` is set. Routes are under `/api/v1`. They are not Bitcoin Core `/rest/*`. Payment REST routes are not served. Fee estimates from `blvm-index` are the node's own paths (`GET /fee-estimates` and `GET /api/fee-estimates`).
+
+`RbfConfig::default` sets `allow_package_replacements` to `true` and `mode` to standard. `min_relay_fee_rate` defaults to `100`, in satoshis per 1,000 virtual bytes. A 67-virtual-byte transaction at that floor pays 7 satoshis. That is 0.1 sat/vB. In standard mode a replacement does not need the original to signal BIP125, as in Core's default; only `mode = "conservative"` requires signaling. The standard-mode bump is the incremental relay fee, not `min_fee_bump_satoshis`.
+
+### Assume-valid
+
+These seeds are this binary's. They are not Bitcoin Core's `defaultAssumeValid`. The Core checkout `f0de87f040` comments mainnet `defaultAssumeValid` as height `966143`. Do not copy that hash onto height `912683`.
+
+| Network | Seeded height | Header hash |
+|---------|---------------|-------------|
+| mainnet | 912683 | <code>0000000000000000<wbr>0000611fd22f2df7<wbr>c8fbd0688745c3a6<wbr>c3bb5109cc2a12cb</code> |
+| testnet | 4550000 | unset |
+| signet | 267665 | unset |
+| testnet4 | 0 | no assume-valid section |
+| regtest | 0 | no assume-valid section |
+
+When the hash is unset, script checks still run. Signatures skip only when the height is strictly below the pin, chain work meets the minimum, the pin hash is set and present, and the best header is more than two weeks of proof-equivalent time ahead. A build without the `production` feature does not skip. A CLI disable sets the height to 0 and clears the hash. Fork choice states no maximum reorg depth. Do not copy another node's 1024 or 288.
+
+The release carries a mainnet AssumeUTXO snapshot. The node checks that commitment with peers. Regtest has a test entry at height 100. A matching MuHash is not a snapshot load.
 
 ## Top level
 
@@ -117,7 +156,7 @@ Runtime rollout switches (`BLVM_IBD_RAM_INDEX`, `BLVM_IBD_SCHEDULER`, `BLVM_IBD_
 
 `[governance]`, when the feature is compiled in: `enabled`, `commons_url`, `api_key`. An empty `api_key` uses `COMMONS_API_KEY`.
 
-`[modules]`: `enabled`, `modules_dir`, `data_dir`, `socket_dir`, `enabled_modules`, `disabled_modules`, `registry_url`, `module_database_backend`, per-module tables, `watch_enabled`, `watch_auto_load`, `watch_auto_unload`, `marketplace_fetch_enabled`.
+`[modules]`: `enabled`, `modules_dir`, `data_dir`, `socket_dir`, `enabled_modules`, `disabled_modules`, `registry_url`, `module_database_backend`, per-module tables, `watch_enabled`, `watch_auto_load`, `watch_auto_unload`, `marketplace_fetch_enabled`, `allow_unsigned_modules`. An unsigned module loads only when `allow_unsigned_modules` is true. An empty `registry_url` skips the GitHub checksum lookup.
 
 `[module_resource_limits]`: `default_max_cpu_percent`, `default_max_memory_bytes`, `default_max_file_descriptors`, `default_max_child_processes`, `module_startup_wait_millis`, `module_socket_timeout_seconds`, `module_socket_check_interval_millis`, `module_socket_max_attempts`.
 

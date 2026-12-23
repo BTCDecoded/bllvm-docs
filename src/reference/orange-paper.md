@@ -18,7 +18,7 @@ To run a node, configure RPC, or deploy modules, stay in this book: [Introductio
 
 ## Specification tiers
 
-`blvm-spec` pull request 47, merged 2026-12-11 as `ba516cb`, tags every rule in `CONSENSUS_SPEC.md` and classifies the numbered sections. The three commits on that pull request are `e6ac956` (classify rules and sections), `6a7eb46` (Core-alignment repairs and the resolved tier decisions), and `7e89a72` (neutral identifiers and Lean proofs for the repaired rules). The canonical `PROTOCOL.md` and `ARCHITECTURE.md` files stay intact so spec-lock anchors do not move. Each of the 172 rules in `CONSENSUS_SPEC.md` carries a `**Tier:**` field. `scripts/generate-tier-views.py` writes the outside-implementer views from `tier-manifest.json`.
+Each of the 172 rules in `CONSENSUS_SPEC.md` carries a `**Tier:**` field. The canonical `PROTOCOL.md` and `ARCHITECTURE.md` files stay intact so spec-lock anchors do not move. `scripts/generate-tier-views.py` writes the outside-implementer views from `tier-manifest.json`.
 
 | Tier | Name | Observable test |
 |------|------|-----------------|
@@ -31,12 +31,9 @@ To run a node, configure RPC, or deploy modules, stay in this book: [Introductio
 
 The published classification table covers 103 numbered sections and 172 rules: T1 59 sections and 129 rules, T2 1 and 3, T3a 7 and 0, T3b 4 and 7, T4 6 and 9, T5 26 and 24. The generated views on GitHub `main` are [BITCOIN_CONSENSUS_RULES.md](https://github.com/BTCDecoded/blvm-spec/blob/main/generated/BITCOIN_CONSENSUS_RULES.md), [BITCOIN_CONSENSUS_SPEC.md](https://github.com/BTCDecoded/blvm-spec/blob/main/generated/BITCOIN_CONSENSUS_SPEC.md), [BITCOIN_INTEROP.md](https://github.com/BTCDecoded/blvm-spec/blob/main/generated/BITCOIN_INTEROP.md), and [TIER_CLASSIFICATION_TABLE.md](https://github.com/BTCDecoded/blvm-spec/blob/main/generated/TIER_CLASSIFICATION_TABLE.md). The [Consensus Spec](https://thebitcoincommons.org/spec.html) viewer loads `CONSENSUS_SPEC.md`, including those `**Tier:**` fields.
 
-The same merge also repaired the canonical text: valid most-work fork choice, a complete `ConnectBlock` formula, witness-commitment checks on zero-witness blocks, future-block time against the local clock, 4-byte and 5-byte script-integer widths, and the 1,000,000-byte stripped-transaction limit. Lean proofs for those repairs landed in `lean/SpecLock/Chain.lean`, `Witness.lean`, `ScriptNum.lean`, and `Tx.lean`.
+The canonical text states valid most-work fork choice, a complete `ConnectBlock` formula, witness-commitment checks on zero-witness blocks, future-block time against the local clock, 4-byte and 5-byte script-integer widths, and the 1,000,000-byte stripped-transaction limit. Lean proofs for those rules are in `lean/SpecLock/Chain.lean`, `Witness.lean`, `ScriptNum.lean`, and `Tx.lean`.
 
-Later spec commits after that merge:
-
-- `5d8d4da` (2026-12-11) states missing lower bounds on eight `PROTOCOL.md` formula preconditions and regenerates `generated/BITCOIN_CONSENSUS_SPEC.md`.
-- `c11242f`, `f5f9273`, and `7d4a238` add Orange Paper §11.6: BIP 360 P2MR, Hashcover SHRINCS, Hashstone P-521, and PANIC CHECKSIGMUX. Those rules are inactive on mainnet. They landed in `PROTOCOL.md` and `THE_ORANGE_PAPER.md`. They are not yet rows in `CONSENSUS_SPEC.md`, `TIERS.md`, `tier-manifest.json`, or the 103-section, 172-rule classification table. See [Experimental post-quantum](../consensus/post-quantum.md).
+Orange Paper §11.6 covers BIP 360 P2MR, Hashcover SHRINCS, Hashstone P-521, and PANIC CHECKSIGMUX. Those rules are inactive on mainnet. They are in `PROTOCOL.md` and `THE_ORANGE_PAPER.md`. They are not rows in `CONSENSUS_SPEC.md`, `TIERS.md`, `tier-manifest.json`, or the 103-section, 172-rule classification table. See [Experimental post-quantum](../consensus/post-quantum.md).
 
 These specification tiers are not the governance action tiers and not the `verification-tiers.toml` proof-depth groups.
 

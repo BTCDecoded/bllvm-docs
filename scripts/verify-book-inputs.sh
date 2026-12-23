@@ -39,5 +39,6 @@ if ! python3 -c 'import yaml' 2>/dev/null; then
 fi
 python3 ./scripts/render-charts.py --check
 PYTHONDONTWRITEBYTECODE=1 python3 ./scripts/test_render_charts.py
+python3 ./scripts/check-book-links.py
 
 echo "verify-book-inputs: OK"

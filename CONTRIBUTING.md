@@ -100,11 +100,14 @@ repository-root/
 
 4. Open `http://localhost:3000` and review your changes.
 
-5. Check links where appropriate:
+5. Check relative links, then compile Rust samples:
 
  ```bash
+ python3 scripts/check-book-links.py
  mdbook test
  ```
+
+ `mdbook test` compiles the Rust samples. It does not check markdown links.
 
 ## Review process
 

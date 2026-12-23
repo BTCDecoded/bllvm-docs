@@ -4,7 +4,7 @@ Key terms and concepts used throughout the BLVM documentation.
 
 ## BLVM Components
 
-**BLVM** (Bitcoin Low-Level Virtual Machine) - Compiler-like infrastructure for Bitcoin implementations. See [Introduction](../introduction.md#what-is-blvm) and [compiler-like architecture](#compiler-like-architecture).
+**BLVM** (Bitcoin Low-Level Virtual Machine) - Compiler-like infrastructure for Bitcoin implementations. See [Introduction](../introduction.md) and [compiler-like architecture](#compiler-like-architecture).
 
 **Orange Paper** - Normative mathematical specification of Bitcoin consensus (the reference IR for BLVM). Canonical edition: [thebitcoincommons.org/orange-paper.html](https://thebitcoincommons.org/orange-paper.html) (overview hub); auditable rule register: [spec.html](https://thebitcoincommons.org/spec.html). This book: [Orange Paper](orange-paper.md). See [compiler-like architecture](#compiler-like-architecture).
 

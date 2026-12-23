@@ -19,7 +19,7 @@ python3 scripts/test_render_charts.py
 | `tier-review-days` | Published review period for action tiers 1–5, in days | `action-tiers.yml` |
 | `quorum-capture` | Model: independent per-signer compromise probability *p*, curve is P(at least *k* signers compromised) for each published quorum | *k* and *n* from `repository-layers.yml`. *p* is the axis, not a measured rate |
 | `block-path` | The six steps on the previous figure | Catalog diagram |
-| `spec-maintenance` | The steps on the previous figure, including its drift-detection label | Catalog diagram |
+| `spec-maintenance` | Consensus and protocol CI run `check-drift`, then `verify` | Catalog diagram |
 | `verification-anchors` | The three layers printed on the previous figure | Catalog diagram |
 | `pr-review-time` | Monolith and modular review time | PNG pinned, not embedded. Draw from `charts/series/pr-review-time.yml` |
 | `process-latency` | Review days by action tier | `tier-review-days`, from `action-tiers.yml`. The Core comparison PNG is pinned and not embedded |

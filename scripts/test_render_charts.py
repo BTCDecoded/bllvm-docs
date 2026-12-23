@@ -85,9 +85,10 @@ class RenderChartsTest(unittest.TestCase):
     def test_flows_keep_the_previous_labels(self):
         rendered = rc.outputs()
         spec = rendered[ROOT / "charts/fragments/spec-maintenance.md"]
-        self.assertIn("AI extraction", spec)
-        self.assertIn("Orange Paper updated", spec)
-        self.assertIn("formal verification runs", spec)
+        self.assertIn("cargo spec-lock check-drift", spec)
+        self.assertIn("cargo spec-lock verify", spec)
+        self.assertIn("Merge gate", spec)
+        self.assertNotIn("AI extraction", spec)
         anchors = rendered[ROOT / "charts/fragments/verification-anchors.md"]
         self.assertIn("3-of-5 merge multisig", anchors)
         self.assertIn("webhook gate", anchors)
